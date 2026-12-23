@@ -1,0 +1,58 @@
+{
+  "workDir": "D:/work-space/wwdz/code/mesdev",
+  "svnExe": "svn",
+  "script": {
+    "frontendBuildScript": "scripts/BuildOnly.bat",
+    "backendPackageScript": "scripts/BuildWafmServer.bat"
+  },
+  "versionUpdate": {
+    "searchRoot": "client/MESClient",
+    "fileNameContains": "frmLogin",
+    "versionRegex": "V\\d+\\.\\d+\\.\\d+",
+    "replacementPrefix": "V",
+    "backupBeforeModify": true,
+    "showCurrentVersionOnLoad": true
+  },
+  "frontend": {
+    "mainModuleName": "PlantUMesClient",
+    "serverZipDownloadPath": "/remote/path/frontend.zip",
+    "localDownloadedZip": "MesdevReleaseTool/temp/frontend_server.zip",
+    "tempExtractDir": "MesdevReleaseTool/temp/frontend_extract",
+    "outputZipDir": "MesdevReleaseTool/release-output",
+    "outputZipNamePattern": "frontend_{version}_{datetime}_r{revision}.zip",
+    "dllMappings": [
+      {
+        "localDll": "client/MESClient/PlantUMesClient/bin/Release/PlantUMesClient.exe",
+        "zipTarget": "PlantUMesClient.exe"
+      }
+    ]
+  },
+  "backend": {
+    "ulibDir": "server/cust.wafm/ulib",
+    "jarPattern": "*.jar",
+    "outputJarDir": "MesdevReleaseTool/release-output"
+  },
+  "ssh": {
+    "host": "",
+    "port": 22,
+    "username": "",
+    "password": ""
+  },
+  "remoteDeploy": {
+    "frontendDeployPath": "/app/deploy/frontend.zip",
+    "backendDeployPath": "/app/deploy/app.jar",
+    "remoteTempDir": "/tmp",
+    "backupDir": "/app/backup",
+    "frontendBackupNamePattern": "frontend_{datetime}.zip",
+    "backendBackupNamePattern": "backend_{datetime}.jar",
+    "restartCommand": "systemctl restart mesdev",
+    "statusCommand": "systemctl status mesdev"
+  },
+  "release": {
+    "outputDir": "MesdevReleaseTool/release-output",
+    "logDir": "MesdevReleaseTool/release-output/logs",
+    "backendJarNamePattern": "backend_{version}_{datetime}.jar",
+    "manifestNamePattern": "release_manifest_{version}_{datetime}_r{revision}.json",
+    "keepTempFiles": false
+  }
+}

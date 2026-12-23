@@ -1,0 +1,20 @@
+{
+  "remote": {
+    "servers": [
+      {
+        "name": "mes-1",
+        "serviceName": "plantu-mes-prd",
+        "ssh": {
+          "host": "192.168.x.x",
+          "port": 22,
+          "username": "root",
+          "password": "replace-me",
+          "secondPwdCheck": false
+        },
+        "server": {
+          "buildPath": "/data/MesServerPRD"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "admin": [
+    {
+      "name": "ADMIN-01",
+      "serviceName": "plantu-mes-admin",
+      "ssh": {
+        "host": "192.0.2.11",
+        "port": 22,
+        "username": "mes_check",
+        "passwordEnv": "PLANTUMES_PRD_ADMIN_SSH_PASSWORD"
+      }
+    }
+  ],
+  "ravencast": [
+    {
+      "name": "RV-01",
+      "serviceName": "messagequeue",
+      "ssh": {
+        "host": "192.0.2.21",
+        "port": 22,
+        "username": "mes_check",
+        "passwordEnv": "PLANTUMES_PRD_RV_SSH_PASSWORD"
+      }
+    },
+    {
+      "name": "RV-02",
+      "serviceName": "messagequeue",
+      "ssh": {
+        "host": "192.0.2.22",
+        "port": 22,
+        "username": "mes_check",
+        "passwordEnv": "PLANTUMES_PRD_RV_SSH_PASSWORD"
+      }
+    }
+  ],
+  "mesap": {
+    "servers": [
+      {
+        "name": "MESAP-01",
+        "serviceName": "plantu-mes",
+        "ssh": {
+          "host": "192.0.2.31",
+          "port": 22,
+          "username": "mes_check",
+          "passwordEnv": "PLANTUMES_PRD_MESAP_SSH_PASSWORD"
+        }
+      },
+      {
+        "name": "MESAP-02",
+        "serviceName": "plantu-mes",
+        "ssh": {
+          "host": "192.0.2.32",
+          "port": 22,
+          "username": "mes_check",
+          "passwordEnv": "PLANTUMES_PRD_MESAP_SSH_PASSWORD"
+        }
+      }
+    ]
+  },
+  "db": {
+    "name": "DB-01",
+    "source": "database.config",
+    "ssh": {
+      "port": 22,
+      "username": "db_check",
+      "passwordEnv": "PLANTUMES_PRD_DB_SSH_PASSWORD"
+    }
+  },
+  "thresholds": {
+    "licenseWarningDays": 30,
+    "tablespaceWarningPercent": 85
+  }
+}

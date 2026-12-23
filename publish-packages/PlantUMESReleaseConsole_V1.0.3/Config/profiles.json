@@ -1,0 +1,15 @@
+{
+  "active": "uat",
+  "profiles": [
+    {
+      "id": "uat",
+      "name": "用户测试环境",
+      "type": "UAT"
+    },
+    {
+      "id": "prd",
+      "name": "生产环境",
+      "type": "PROD"
+    }
+  ]
+}

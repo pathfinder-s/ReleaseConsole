@@ -1,0 +1,1634 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlantUMES 发版 · 第三版修订 · 全屏交互预览</title>
+<!-- Theme reference https://github.com/Ray-lea/Argus/blob/v0.8.0/resources/theme.json -->
+<!-- ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<style>
+[data-theme="dark"]{
+ color-scheme:dark;
+ --window-bg:#202020;
+ --ink:#f1f2f6;
+ --ink-2:#a9adbb;
+ --ink-3:#6f7384;
+ --accent:#4cc2ff;
+ --on-accent:#00213b;
+ --layer:rgb(255 255 255 / 0.035);
+ --layer-strong:rgb(255 255 255 / 0.06);
+ --stroke:rgb(255 255 255 / 0.07);
+ --stroke-strong:rgb(255 255 255 / 0.12);
+ --control:rgb(255 255 255 / 0.06);
+ --control-hover:rgb(255 255 255 / 0.085);
+ --control-checked:rgb(255 255 255 / 0.12);
+ --hover:rgb(255 255 255 / 0.045);
+ --press:rgb(255 255 255 / 0.03);
+ --flyout:rgb(40 41 48 / 0.92);
+ --scrim:rgb(0 0 0 / 0.45);
+ --scroll-thumb:rgb(255 255 255 / 0.2);
+ --cpu:#46cff4;
+ --mem:#9b8cff;
+ --io:#f4b446;
+ --net:#4fd18b;
+ --gpu:#ff7aa8;
+ --danger:#ff6a5c;
+ --on-danger:#2a0400;
+}
+[data-theme="light"]{
+ color-scheme:light;
+ --window-bg:#f3f3f3;
+ --ink:#1b1c22;
+ --ink-2:#5b5f6d;
+ --ink-3:#8e92a0;
+ --accent:#0067c0;
+ --on-accent:#ffffff;
+ --layer:rgb(255 255 255 / 0.5);
+ --layer-strong:rgb(255 255 255 / 0.78);
+ --stroke:rgb(0 0 0 / 0.075);
+ --stroke-strong:rgb(0 0 0 / 0.14);
+ --control:rgb(255 255 255 / 0.72);
+ --control-hover:rgb(250 250 250 / 0.55);
+ --control-checked:#ffffff;
+ --hover:rgb(0 0 0 / 0.04);
+ --press:rgb(0 0 0 / 0.07);
+ --flyout:rgb(250 250 252 / 0.9);
+ --scrim:rgb(0 0 0 / 0.28);
+ --scroll-thumb:rgb(0 0 0 / 0.22);
+ --cpu:#0a8bbd;
+ --mem:#6a52ec;
+ --io:#c27a00;
+ --net:#1f9d55;
+ --gpu:#d6336c;
+ --danger:#c42b1c;
+ --on-danger:#ffffff;
+}
+
+*{box-sizing:border-box}
+:root{--sans:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--mono:"Cascadia Mono","Cascadia Code",Consolas,"Microsoft YaHei UI",monospace;--fg:var(--ink);--secondary:var(--ink-2);--selected:color-mix(in srgb,var(--accent) 15%,transparent);--surface:color-mix(in srgb,var(--window-bg),white 3.5%);--margin:clamp(14px,1.45vw,28px);--gap:clamp(10px,1.6vh,16px);--inset:clamp(16px,1.4vw,28px);--mono-size:13px;--lh:20px;--ui:14px;--top:52px}
+[data-theme=light]{--surface:color-mix(in srgb,var(--window-bg),white 50%)}
+body{background:var(--window-bg);color:var(--fg);margin:0;font:var(--ui)/1.42 var(--sans);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{padding:0 10px;height:33px;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;background:none;border:0;border-radius:5px;cursor:pointer}
+button:hover{background:var(--hover)}
+button:active{background:var(--press)}
+button:disabled{opacity:.54;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+[hidden]{display:none!important}
+::selection{background:var(--selected)}
+*{scrollbar-color:var(--scroll-thumb) transparent;scrollbar-width:thin}
+.ic{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;flex:none;vertical-align:middle}
+h1,h2,h3,p{margin:0}
+strong,h1,h2,h3,b{font-weight:600}
+#desktop{display:flex;flex-direction:column;height:100dvh;width:100%;padding:0 var(--margin);min-height:555px;overflow:hidden}
+.caption,.tools,.brand,.commands,.screen,.setup,.versions,.workflow,nav,.loghead,.logtabs,.tabs,.logtools,.bottom,.bottom>span,.now,.target,.state{display:flex;align-items:center}
+.spacer{flex:1;min-width:0}
+.caption{gap:17px;height:var(--top);flex:none}
+.brand{gap:9px}.brand h1{font-size:17px;line-height:1.2;letter-spacing:.05px}.brand h1 span{font:500 15px var(--sans);margin-left:2px}
+.vr{display:inline-block;flex:none;width:1px;height:17px;background:var(--stroke-strong)}
+.target{gap:8px;margin-left:-9px;font-size:13px}
+.dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--io)}
+.target span,.target .ic{color:var(--secondary)}.target span{margin-left:2px}
+.screen{gap:4px;margin-right:-8px;font-size:13px;color:var(--secondary)}
+.commands{flex:none;justify-content:space-between;gap:10px;padding:0 0 var(--gap)}
+.tools{gap:7px}
+.tools button,.btn{background:var(--control);border:1px solid var(--stroke);border-bottom-color:var(--stroke-strong);height:34px;padding:0 12px;font-size:13.5px;border-radius:5px}
+.tools .vr{margin:0 5px}
+.tools button:hover,.btn:hover:not(:disabled){background:var(--control-hover);border-color:var(--stroke-strong)}
+.tools button:active,.btn:active:not(:disabled){background:var(--press)}
+.tools button:disabled,.btn:disabled{background:var(--hover)}
+.tools .ic{stroke-width:1.75}
+.surface{background:var(--layer);background-clip:padding-box;border:1px solid var(--stroke);border-radius:9px}
+.work{flex:none;margin-bottom:var(--gap)}
+.setup{padding:17px var(--inset);gap:20px;justify-content:space-between}
+.versions{gap:clamp(24px,3.1vw,61px);flex:1}
+.value{display:flex;gap:10px;align-items:center;white-space:nowrap}
+.value>span:first-child{font-size:13.5px;color:var(--secondary)}
+.value b,.value input{font-size:16px;font-family:"Segoe UI Variable Display",var(--sans);font-weight:600}
+.value b{overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.value input{font-weight:500;font-size:15.5px;width:100%;min-width:0;outline:none;border:0;background:transparent;padding:0 12px;height:33px;border-radius:5px}
+.input{display:block;background:var(--control);border:1px solid var(--stroke-strong);border-bottom:2px solid var(--accent);border-radius:5px;width:clamp(146px,13.5vw,240px)}
+.input:focus-within{background:var(--control-checked);box-shadow:0 0 0 1px var(--accent)}
+.value input::placeholder{color:var(--secondary);font-size:13px}
+.workflow{padding:15px var(--inset);border-top:1px solid var(--stroke);gap:clamp(16px,2.3vw,36px)}
+#steps{gap:clamp(10px,1.15vw,22px);flex:none}
+#steps>.ic{color:var(--ink-3)}
+.step{font-size:14.5px;font-weight:500;gap:10px;min-width:clamp(126px,10.2vw,160px);height:38px;padding:0 17px;color:var(--fg)}
+.step:disabled{opacity:.65;color:var(--secondary)}
+.step.ready{color:var(--on-accent);background:var(--accent);border-color:transparent;font-weight:600}
+.step.ready:hover:not(:disabled){background:var(--accent);opacity:.9}
+.workflow .vr{height:23px}
+.now{min-width:0;flex:1;gap:10px;font-size:13.5px}
+.now>.ic{color:var(--feedback,var(--net))}
+.now .what{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.now .what b{font-weight:500}
+.now .next{margin-left:12px;color:var(--secondary)}
+#stop{font-size:13px;height:32px}.danger{color:var(--danger)}#stop:not(:disabled){color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.progress{display:flex;align-items:center;gap:4px;flex:1;max-width:305px;min-width:80px;margin:0 6px}
+.progress i{height:5px;flex:1;border-radius:5px;background:var(--stroke-strong)}.progress .ok{background:var(--net)}.progress .live{background:linear-gradient(90deg,var(--accent) 60%,var(--stroke-strong) 60%)}
+.console{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.loghead{padding:0 calc(var(--inset) - 7px) 0 var(--inset);justify-content:space-between;border-bottom:1px solid var(--stroke);gap:10px;flex:none}
+.logtabs{gap:19px}
+.logtabs h2{font-size:15px;display:flex;gap:9px;align-items:center;white-space:nowrap}
+.logtabs h2 .ic{color:var(--accent);stroke-width:2}
+.tabs{gap:5px}.tabs button{position:relative;font-size:13.5px;height:49px;color:var(--secondary);padding:0 12px;border-radius:0}
+.tabs button[aria-selected=true]{color:var(--fg);font-weight:600}
+.tabs button[aria-selected=true]:after{position:absolute;content:"";bottom:0;height:3px;left:50%;transform:translateX(-50%);width:21px;background:var(--accent);border-radius:3px}
+.logtools{gap:4px;font-size:13px}
+.logtools .vr{height:16px;margin:0 5px}
+.logtools button{padding:0 8px;gap:6px}
+#follow[aria-pressed=true] .ic{color:var(--on-accent);background:var(--accent);border-radius:4px;padding:1.5px;stroke-width:2.4}
+#follow[aria-pressed=false] .ic{stroke:none;border:1px solid var(--ink-3);border-radius:4px}
+.find{display:flex;align-items:center;gap:7px;padding:0 7px 0 10px;height:30px;border:1px solid var(--stroke-strong);width:clamp(156px,16vw,315px);border-radius:5px;background:var(--control);margin-right:6px;color:var(--secondary)}
+.find input{flex:1;min-width:0;padding:0;background:transparent;border:0;outline:none;color:var(--fg)}
+.find input::placeholder{color:var(--secondary)}
+.find:focus-within{box-shadow:0 1px 0 var(--accent)}
+kbd{font:11px var(--sans);border:1px solid var(--stroke-strong);border-radius:4px;padding:0 4px}
+mark{background:color-mix(in srgb,var(--io) 30%,transparent);color:inherit;border-radius:2px}
+.empty{padding:24px var(--inset);font-size:14px;color:var(--secondary)}
+.bottom{flex:none;gap:22px;height:35px;padding:0 3px;color:var(--secondary);font-size:12.5px;white-space:nowrap}
+.bottom>span{gap:7px}
+.bottom .vr{height:13px}
+.bottom .state{color:var(--fg)}
+.bottom button{font-size:12.5px;margin-right:-6px;height:25px}
+.bottom .preview{gap:5px}.bottom .preview svg{color:var(--accent)}
+#message{position:fixed;bottom:44px;z-index:8;right:var(--margin);padding:10px 16px;background:var(--surface);font-size:13.5px;box-shadow:0 4px 20px #0002;border:1px solid var(--stroke-strong);border-radius:6px;pointer-events:none}
+
+
+dialog{border-radius:9px;border:1px solid var(--stroke-strong);box-shadow:0 8px 26px #0002;color:var(--ink);background:var(--surface);width:min(456px,95vw);margin:auto;padding:0;max-height:96dvh}
+dialog.wide{width:min(550px,95vw)}dialog::backdrop{background:var(--scrim)}
+dialog header{display:flex;align-items:center;justify-content:space-between;margin:15px 13px 10px 22px}
+dialog h2{font-size:17px}
+#content{padding:3px 22px 18px}
+#popactions{display:flex;align-items:center;padding:14px 21px;gap:9px;justify-content:flex-end;background:var(--window-bg);border-top:1px solid var(--stroke)}
+#popactions .btn{min-width:77px}
+#popactions .primary{background:var(--accent);color:var(--on-accent);font-weight:600}
+#content p{color:var(--ink-2);font-size:13.5px;line-height:1.6;margin:3px 0 8px}
+#content .row{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:34px}
+.row>span:first-child{color:var(--ink-2)}
+.note{display:flex;align-items:center;gap:8px}.note svg{color:var(--io)}
+#content .tinyline{margin:11px 0;border:none;border-top:1px solid var(--stroke)}
+#content code{font:13px/1.7 var(--mono);overflow-wrap:anywhere}
+#content .state{display:inline-flex;gap:6px;align-items:center}
+.state i{background:var(--c);width:6px;height:6px;border-radius:50%}
+button[aria-disabled=true]{cursor:default;opacity:.65}
+
+/* The tools menu stays in the window header. */
+.screen, .bottom button { margin-right: 0 }
+.screen .vr { height: 15px; margin-inline: 5px }
+.utility { position: relative }
+.utility > button { width: 34px; padding: 0; color: var(--ink) }
+.utility > button[aria-expanded=true] { background: var(--selected); color: var(--accent) }
+#menu {
+ position: absolute; top: calc(100% + 6px); right: 0; z-index: 10;
+ padding: 5px 4px; width: 184px;
+ background: var(--surface); color: var(--ink);
+ border: 1px solid var(--stroke-strong); border-radius: 9px;
+ box-shadow: 0 10px 28px #0002,0 1px 5px #0001;
+}
+#menu button { width: 100%; justify-content: flex-start; gap: 10px; padding-inline: 11px; height: 36px; font-size: 13.5px }
+#menu hr { border: 0; border-top: 1px solid var(--stroke); margin: 4px }
+.step > .ic { stroke-width: 1.9 }
+.step.past > .ic { color: var(--net) }
+.step.ready:disabled { color: var(--on-accent); opacity: .85 }
+.step:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+.btn.step.ready:active:not(:disabled) { opacity: .8; background: var(--accent) }
+.now .next { color: var(--secondary) }
+
+/* Both file targets keep their size after a file has been added. */
+.setup { padding-block: 13px }
+.versions, .value { min-width: 0 }
+.versions label { flex: none }
+.uploads {
+ flex: none;
+ display: grid;
+ grid-template-columns: repeat(2,minmax(0,1fr));
+ gap: 12px;
+ width: clamp(456px, 36vw, 560px);
+}
+.zone {
+ --tint: var(--mem);
+ min-width: 0;
+ display: flex;
+ align-items: center;
+ height: 44px;
+ background: color-mix(in srgb, var(--control) 40%, transparent);
+ border: 1px dashed color-mix(in srgb,var(--ink-3) 62%,transparent);
+ border-radius: 6px;
+}
+.zone.jar { --tint: var(--io) }
+.zone.filled { border-style: solid; border-color: var(--stroke-strong); background: var(--control) }
+.zone .pick {
+ min-width: 0; height: 100%; flex: 1;
+ gap: 9px; padding: 0 10px;
+}
+.pick .ic { color: var(--tint); stroke-width: 1.9 }
+.zone-label { display:flex; align-items:center; min-width:0; gap:10px }
+.zone-label b { font-size: 13.5px; font-weight: 500 }
+.hint { font-size: 12.5px; color: var(--secondary); max-width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap }
+.zone.filled .zone-label { flex:1; align-items: flex-start; flex-direction:column; gap:0; line-height:1.3 }
+.zone.filled .hint { font-size:12px }
+.zone .manage { height:28px; flex:none; margin-right:4px; font-size:12.5px; color:var(--accent); padding-inline:8px }
+.zone:has(.pick:enabled):hover { border-color:var(--tint) }
+.zone .pick:enabled:hover { background:var(--hover) }
+.zone:has(.pick:disabled) { border-color:var(--stroke-strong) }
+.zone .pick:disabled:hover { background:transparent }
+.zone.over, .extra-drop.over {
+ border-color:var(--accent); background:var(--selected);
+ outline: 1px solid var(--accent); outline-offset: -1px;
+}
+.extra-drop { height:56px; width:100%; background:var(--hover); border:1px dashed var(--ink-3); margin:3px 0 10px; font-size:13.5px }
+.extra-drop .ic {color:var(--accent)}
+#picked { max-height:min(300px,36vh); overflow:auto }
+#picked .row { border-bottom:1px solid var(--stroke); gap:10px; min-height:38px; font-size:13.5px }
+#picked .row .ic { color:var(--secondary) }
+#picked .row span { flex:1; min-width:0; overflow-wrap:anywhere }
+#picked .row button { flex:none; color:var(--accent); font-size:13px }
+#file-error { color:var(--danger); font-size:13px; overflow-wrap:anywhere }
+#content p.subnote { font-size:12.5px; margin-top:12px }
+#popactions [data-act=clear-files] {margin-right:auto}
+#message { max-width:min(470px,94vw); max-height:30vh; overflow:hidden; overflow-wrap:anywhere }
+#content p { overflow-wrap:anywhere }
+
+/* Only the prototype exposes the comparison switch. */
+.log-comparison { display:flex; gap:10px; align-items:center; color:var(--secondary); font-size:12.5px }
+.log-variants { display:flex; gap:2px; padding:2px; background:var(--hover); border-radius:6px }
+.log-variants button { height:26px; padding-inline:11px; border-radius:4px; gap:6px }
+.log-variants button[aria-pressed=true] {
+ color:var(--fg); background:var(--control-checked); box-shadow:0 1px 3px #0002; font-weight:600
+}
+.log-variants button[aria-pressed=true] .ic { color:var(--accent) }
+@media(max-width:915px) {
+ .commands { flex-wrap:wrap; gap:6px }
+ .log-variants button { padding-inline:7px }
+}
+@media(max-width:735px) {
+ .log-comparison { width:100%; justify-content:space-between }
+ .log-variants button { font-size:12px; padding-inline:6px }
+}
+@media(max-width:365px) { .log-variants .ic { display:none } }
+
+/* The timeline and short labels share a single timestamp and message grid. */
+.viewport { flex:1; overflow:auto; min-height:0; overscroll-behavior:contain; padding:6px 0 8px }
+#entries {
+ --time: 66px; --source: 56px; --column: 14px;
+ font: var(--mono-size)/var(--lh) var(--mono);
+ cursor:text;
+}
+.logline,.phase-line,.event-line,.detail-line,.original-line {
+ display:grid; grid-template-columns:var(--time) minmax(0,1fr); gap:0 var(--column);
+ align-items:start; padding-inline:calc(var(--inset) - 5px);
+ min-height:var(--lh); margin-inline:5px;
+}
+.logline { grid-template-columns: var(--time) var(--source) minmax(0,1fr) }
+time { color:var(--secondary); font:inherit; font-family:var(--mono); letter-spacing:.08px; white-space:nowrap; flex:0 0 var(--time) }
+#entries > [data-entry]:hover { background-color:var(--hover) }
+#entries > [data-entry].picked { background-color:var(--selected) }
+#entries > [data-entry].picked .topic { background:transparent }
+#entries .text { min-width:0; overflow-wrap:anywhere; white-space:pre-wrap }
+.source { display:flex; align-items:center; gap:7px; white-space:nowrap; color:var(--secondary); font:12px/var(--lh) var(--sans) }
+.marker { width:15px; height:var(--lh); display:grid; place-items:center }
+.marker i { width:5px; height:5px; background:var(--kind); border-radius:50% }
+.marker .ic { color:var(--net); stroke-width:2 }
+.logline .path { color:var(--secondary) }
+.mapping { display:grid; grid-template-columns:109px 26px minmax(0,1fr) }
+.mapping>span { min-width:0 }
+.phase-line, .event-line { grid-template-columns:var(--time) max-content minmax(0,1fr) }
+.topic { display:flex; align-items:center; gap:9px; font:600 13px/var(--lh) var(--sans); white-space:nowrap }
+.topic .ic { width:16px; height:16px }
+.event-line .topic { color:var(--secondary); font-weight:500 }
+.event-line .ic { color:var(--net); stroke-width:2.2 }
+.event-line.preparation .ic { color:var(--secondary); stroke-width:1.8 }
+.phase-line { margin-top:7px; margin-bottom:2px }
+.phase-line:first-child { margin-top:0 }
+.phase-line .topic { color:var(--accent); font-size:13.5px }
+.phase-line .ic { stroke-width:2 }
+.duration { color:var(--secondary); font:12.5px/var(--lh) var(--sans) }
+.detail-line .text { position:relative; padding-left:25px }
+.detail-line .text::before {
+ content:""; position:absolute; top:0; bottom:0; left:7.5px; width:1px;
+ background:color-mix(in srgb,var(--accent) 22%,var(--stroke));
+}
+.detail-line.end .text::before { bottom:calc(var(--lh) / 2); }
+.detail-line.end .text::after {
+ content:""; position:absolute; top:calc(var(--lh) / 2); left:7.5px; width:9px; height:1px;
+ background:color-mix(in srgb,var(--accent) 22%,var(--stroke));
+}
+#entries[data-look=label] .phase-line .topic {
+ padding:0 9px; gap:7px; background:color-mix(in srgb,var(--accent) 10%,transparent); border-radius:3px;
+ box-shadow:inset 3px 0 var(--accent);
+}
+#entries[data-look=label] .phase-line .topic .ic { display:none }
+#entries[data-look=label] .detail-line .text::before {
+ top:calc(var(--lh) / 2 - 2px); left:6px; width:4px; height:4px;
+ background:var(--ink-3); border-radius:50%;
+}
+#entries[data-look=label] .detail-line .text::after { display:none }
+.original-line.heading { background:var(--selected) }
+.original-line>span { display:flex; align-items:baseline; gap:9px }
+.original-line>span::before { content:""; width:5px; height:5px; margin-left:5px; align-self:center; flex:none; background:var(--accent); border-radius:50% }
+.original-line .source-name { width:35px; flex:none; color:var(--secondary); font:13px/var(--lh) var(--sans) }
+#entries .warning { color:var(--danger) }
+@media(max-width:540px) {
+ .event-line { grid-template-columns:var(--time) 1fr }
+ .event-line .text { grid-column:2; padding-left:25px }
+ .original-line>span { gap:6px }
+}
+.logtabs h2 { font-size:14px }
+.tabs button { height:44px }
+
+@media(min-width:1650px) {
+ :root { --ui:15px; --top:58px; --inset:26px }
+ .commands .tools button,.btn,.tabs button { font-size:14.5px; height:36px; padding-inline:16px }
+ .tabs button { height:47px }
+ .tools {gap:10px}
+ .target,.screen,.logtools,.value>span:first-child { font-size:14px }
+ .value b {font-size:17px}
+ .zone {height:46px}
+ .zone-label b {font-size:14px}
+ .zone .hint {font-size:13px}
+ .workflow {padding-block:18px}
+ .step {height:41px; font-size:15.5px}
+ .now {font-size:14.5px}
+ .bottom {height:39px}
+}
+@media(max-width:1340px) {
+ .tools {gap:5px}
+ .tools button,.btn:not(.step) {padding-inline:9px; gap:6px; font-size:13px}
+ .value {gap:8px}
+ .versions {gap:23px}
+ .value b {font-size:15px}
+ .now .next {margin-left:8px}
+ .workflow {gap:19px}
+ .step {min-width:121px}
+ .logtabs {gap:12px}
+ .uploads {gap:10px; width:428px}
+ .zone .pick,.zone-label {gap:7px}
+ .zone-label b {font-size:13px}
+ .hint {font-size:12px}
+}
+@media(max-width:1190px) {
+ :root {--margin:12px; --inset:14px; --top:47px}
+ .tools button {font-size:13px; padding-inline:8px; gap:5px}
+ .setup {gap:14px}
+ .value {gap:6px}
+ .value>span:first-child {font-size:12.5px}
+ .value b,.value input {font-size:14px}
+ .input {width:137px}
+ .versions {gap:17px}
+ .step {font-size:13.5px; min-width:110px; padding:0 10px; height:35px; gap:6px}
+ .workflow {gap:14px}
+ #steps {gap:6px}
+ .now {font-size:13px}
+ .now .next {display:block; margin:0}
+ .logtools button {padding:0 6px}
+ .logtools {gap:2px}
+ .uploads {width:400px}
+ .zone .pick {padding-inline:7px}
+}
+@media(max-height:790px) {
+ :root {--top:45px; --gap:10px}
+ .workflow {padding-block:11px}
+ .setup {padding-block:8px}
+ .tabs button {height:42px}
+ .bottom {height:31px}
+ .viewport {padding:5px 0 8px}
+}
+@media(max-width:1030px) {
+ .uploads {width:304px; gap:8px}
+ .zone-label {align-items:flex-start; flex-direction:column; gap:0; line-height:1.3}
+ .zone .pick {gap:6px; padding-inline:5px}
+ .zone .manage {padding-inline:4px}
+ .setup {gap:10px}
+ .versions {gap:12px}
+ .now {gap:6px}
+ .workflow .next {font-size:12px}
+ .loghead,.logtools,.logtabs {flex-wrap:wrap}
+ .loghead {padding-block:4px; gap:3px}
+ .logtabs {gap:7px}
+ .logtabs .tabs {gap:0}
+ .tabs button {height:36px; padding-inline:8px; font-size:13px}
+ .bottom {gap:12px}
+ .progress {min-width:55px}
+}
+@media(max-width:915px) {
+ .workflow {flex-wrap:wrap; gap:8px}
+ .workflow>.vr {display:none}
+ .now {order:3; flex:none; width:100%}
+ .now .next {display:inline; margin-left:10px}
+ #stop {margin-left:auto}
+ .loghead {display:block}
+ .logtools {padding:4px 0}
+ .logtools .find {flex:1; max-width:390px; width:170px}
+ .bottom {font-size:11.5px; gap:9px}
+ .setup {align-items:stretch; flex-direction:column}
+ .versions {gap:22px}
+ .uploads {width:min(100%,456px)}
+ .zone:not(.filled) .zone-label {flex-direction:row; gap:8px; align-items:center}
+}
+@media(max-width:735px) {
+ #desktop {min-height:fit-content; overflow:visible}
+ .console {min-height:min-content}
+ .viewport {flex:1 1 0; min-height:168px}
+ .caption,.tools,.bottom,.versions {flex-wrap:wrap}
+ .caption,.bottom {height:auto; gap:9px; padding-block:6px}
+ .screen {gap:2px; margin-left:auto}
+ .brand h1,.brand h1 span {font-size:14px}
+ .brand {gap:5px}
+ .caption>.vr {display:none}
+ .target {margin:0}
+ .versions {gap:7px 18px}
+ .setup {gap:8px}
+ .now .next {white-space:normal}
+ .progress {display:none}
+ .bottom {gap:6px 13px}
+ .mapping {grid-template-columns:90px 21px minmax(0,1fr)}
+}
+@media(max-width:540px) {
+ :root {--inset:10px; --margin:8px; --gap:8px; --mono-size:12.5px}
+ .brand h1 {font-size:13px}
+ .target {font-size:12px; padding:0 5px}
+ .commands .tools {gap:4px}
+ .tools button,#stop,.screen button {padding-inline:6px; height:30px; font-size:12px}
+ .tools .ic {width:14px}
+ .versions {gap:6px 16px}
+ .versions .value {gap:4px; flex-wrap:wrap}
+ .versions .value span {font-size:11px}
+ .value b {font-size:13px}
+ .versions label {width:100%}
+ .versions .input {flex:1; max-width:190px}
+ .zone:not(.filled) .zone-label {flex-direction:column; gap:0; align-items:flex-start}
+ #steps {justify-content:space-between; gap:3px; flex:1 0 100%}
+ #steps>.ic {width:11px}
+ .step {min-width:0; padding-inline:4px; font-size:12px; gap:4px; flex:1}
+ .step .ic {width:15px}
+ #stop {order:3; margin:0}
+ .now {flex:1; min-width:0}
+ .now .what {white-space:normal; font-size:12px}
+ .now .next {display:block; margin:0}
+ .logtabs h2 {font-size:13px}
+ .logtabs {gap:5px}
+ .tabs button {padding:0 6px; font-size:12px}
+ .logtools {font-size:12px; row-gap:5px}
+ .logtools .find {min-width:96px; margin:0; padding-inline:5px}
+ .logtools button {gap:4px; padding-inline:4px}
+ .logtools .vr,.find kbd {display:none}
+ #entries {--time:61px; --source:45px; --column:6px}
+ .source {gap:4px}
+ .phase-line .duration {font-size:11px}
+ .mapping {display:inline; white-space:normal}
+ .mapping>span:nth-child(2) {padding-inline:6px}
+ .bottom {gap:6px; font-size:11.5px}
+ .bottom button {font-size:11.5px; padding:0 4px}
+}
+@media(max-width:370px) {
+ .tools button {padding-inline:4px; gap:3px; font-size:11.5px}
+ .step {gap:3px; padding-inline:2px; font-size:11.5px}
+ .zone .pick {padding-inline:4px; gap:4px}
+ .zone .ic {width:15px}
+ .bottom .preview {margin-left:auto}
+}
+
+/* Two pages share the existing title bar and theme. */
+#release-panel, #config-panel { display:flex; flex-direction:column; min-height:0; flex:1 }
+.caption { --source-width:177px }
+.caption .target, .source-choice { width:var(--source-width); justify-content:flex-start }
+.view-tabs { display:flex; align-items:center; align-self:stretch; gap:4px }
+.view-tabs button {
+ position:relative; height:100%; padding-inline:15px; gap:7px;
+ font-size:14px; color:var(--secondary); border-radius:0;
+}
+.view-tabs button[aria-selected=true] { color:var(--ink); font-weight:600 }
+.view-tabs button[aria-selected=true] .ic { color:var(--accent) }
+.view-tabs button[aria-selected=true]::after {
+ content:""; position:absolute; bottom:5px; left:18%; right:18%;
+ background:var(--accent); height:3px; border-radius:3px;
+}
+.source-choice { display:flex; align-items:center; gap:8px; margin-left:-9px; position:relative }
+.source-choice .ic { position:absolute; left:9px; pointer-events:none; color:var(--accent) }
+.source-choice .ic:last-child { left:auto; right:9px; color:var(--secondary) }
+.source-choice select {
+ width:100%; height:32px; appearance:none; color:var(--ink);
+ background:var(--control); border:1px solid var(--stroke); border-radius:5px;
+ font-size:13px; padding:0 26px 0 31px; cursor:pointer;
+}
+.source-choice select:hover {background:var(--control-hover)}
+.source-choice option { background:var(--surface); color:var(--ink) }
+#config-panel { --row:32px; --line:34px; --label:108px; --pad:clamp(16px,1.45vw,26px); font-size:13.5px }
+.config-tools, .source-directory, .readonly, .config-foot, .config-foot span, .sheet-scroll header, .sheet-scroll h2 {
+ display:flex; align-items:center;
+}
+.config-tools { flex:none; gap:18px; padding:1px 0 var(--gap) }
+.config-tools .find { margin:0; font-size:13px; flex:none }
+.source-directory { min-width:0; color:var(--secondary); gap:9px }
+.source-directory code { font:13px/20px var(--mono); overflow-wrap:anywhere }
+.readonly { color:var(--secondary); gap:6px; font-size:13px; white-space:nowrap }
+.sheet-scroll { min-height:0; overflow:auto; flex:1; display:flex; flex-direction:column; gap:var(--gap); overscroll-behavior:contain }
+.sheet-scroll section { min-width:0 }
+.data-band { flex:none; padding-bottom:14px }
+.sheet-scroll header { height:45px; padding-inline:var(--pad); gap:10px; flex:none }
+.sheet-scroll h2 { font:600 14px/1.4 var(--sans); gap:9px }
+.sheet-scroll h2 .ic, .config-foot .ic { color:var(--accent) }
+.sheet-scroll header code { font:12px var(--mono); color:var(--secondary); margin-left:auto }
+.sheet-scroll dl, .sheet-scroll dd { margin:0 }
+.sheet-scroll dt, .sheet-scroll th, #server-count { font:400 13px/1.45 var(--sans); color:var(--secondary) }
+#database-values { display:grid; grid-template-columns:1fr 1.5fr .85fr 1.3fr 1.2fr; margin:0 var(--pad) }
+#database-values>div { padding:0 var(--pad); border-left:1px solid var(--stroke-strong); min-width:0 }
+#database-values>div:first-child { padding-left:0; border:0 }
+#database-values dd { margin-top:2px; font:600 16px/1.45 var(--sans); overflow-wrap:anywhere }
+.sheet-grid { display:grid; grid-template-columns:minmax(0,46fr) minmax(0,54fr); flex:1 0 auto }
+.sheet-column { min-width:0 }
+.sheet-column + .sheet-column { border-left:1px solid var(--stroke-strong) }
+.sheet-column section { padding-bottom:12px }
+.sheet-column section + section { border-top:1px solid var(--stroke-strong) }
+.server-scroll { overflow:auto; max-width:100% }
+.server-scroll table { border-collapse:collapse; width:100%; text-align:left; font:13px/1.4 var(--mono) }
+.server-scroll th { white-space:nowrap; background:var(--hover); height:30px }
+.server-scroll td, .server-scroll th { padding:4px 7px; text-align:left }
+.server-scroll td { height:var(--line); border-bottom:1px solid var(--stroke); overflow-wrap:anywhere }
+.server-scroll td:nth-child(2), .server-scroll td:nth-child(3) { white-space:nowrap }
+.server-scroll td:first-child { font-family:var(--sans); font-weight:500 }
+.server-scroll tr:last-child td { border-bottom:none }
+.server-scroll :is(th,td):first-child { padding-left:var(--pad) }
+.server-scroll :is(th,td):last-child { padding-right:var(--pad) }
+.server-scroll tbody tr:hover, .pairs>div:hover, #file-rules summary:hover { background:var(--hover) }
+.pairs>div, #file-rules summary {
+ display:grid; align-items:baseline; grid-template-columns:var(--label) minmax(0,1fr);
+ padding:5px var(--pad); min-height:var(--row); gap:6px;
+}
+.pairs dd, #file-rules .file-list { font:13px/20px var(--mono); overflow-wrap:anywhere; min-width:0 }
+.pairs dd .muted { color:var(--secondary); font-family:var(--sans) }
+.times { display:grid; grid-template-columns:1fr 1fr }
+.times dd { font-family:var(--sans); font-variant-numeric:tabular-nums }
+#build-values>div[data-break] { border-top:1px solid var(--stroke); padding-top:10px; margin-top:5px }
+#file-rules summary { list-style:none; cursor:pointer; color:var(--secondary); font-size:13px }
+#file-rules summary::-webkit-details-marker {display:none}
+#file-rules summary .disclose { color:var(--accent); display:flex; align-items:center; gap:5px }
+#file-rules details[open] .ic { transform:rotate(90deg) }
+.file-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:4px 14px; padding:10px 14px; margin:4px var(--pad) 9px; background:var(--hover); border-radius:5px }
+.config-foot { flex:none; height:36px; color:var(--secondary); font-size:12.5px; justify-content:space-between; gap:10px; padding-inline:2px }
+.config-foot span { gap:6px }
+#config-empty { text-align:center; margin-top:32px }
+.sheet-scroll.filtered .sheet-grid { flex:0 0 auto }
+.sheet-scroll.filtered .sheet-column[hidden]+.sheet-column { grid-column:1 / -1; border-left:0 }
+.sheet-scroll.filtered .sheet-column:has(+.sheet-column[hidden]) { grid-column:1 / -1 }
+.sheet-column section[hidden]+section {border-top:none}
+@media(min-width:1650px){
+ .caption {--source-width:188px}
+ #config-panel {--label:125px; --row:35px; --line:38px}
+ .sheet-scroll h2 {font-size:15px}
+ .sheet-scroll header {height:49px}
+ .sheet-grid {grid-template-columns:minmax(0,48fr) minmax(0,52fr)}
+ .pairs dd, .server-scroll table, .sheet-scroll dt, .sheet-scroll th, #file-rules summary {font-size:14px}
+}
+@media(max-width:1410px) {
+ #config-panel {--label:88px; --pad:15px}
+ .server-scroll :is(th,td) {padding-inline:5px}
+ .server-scroll td, .pairs dd {font-size:12.5px}
+}
+@media(max-height:810px) {
+ #config-panel { --row:28px; --line:31px }
+ .sheet-scroll header { height:38px }
+ .sheet-column section { padding-bottom:8px }
+ .pairs>div, #file-rules summary { min-height:var(--row); padding-block:3px }
+ .data-band { padding-bottom:10px }
+ .config-foot { height:31px }
+ .sheet-scroll #database-values dd { font-size:15px }
+}
+@media(max-width:1190px){
+ .sheet-grid { grid-template-columns:1fr }
+ .sheet-column+.sheet-column { border-left:none; border-top:1px solid var(--stroke-strong) }
+ .sheet-column[hidden]+.sheet-column { border-top:none }
+ #config-panel { --label:105px }
+ .source-directory code {font-size:12px}
+}
+@media(max-width:940px) {
+ .caption { gap:10px; --source-width:174px }
+ .view-tabs button { padding-inline:10px; gap:5px }
+ .view-tabs button .ic { display:none }
+ .config-tools { gap:10px }
+ #database-values { grid-template-columns:1fr 1.3fr .7fr 1fr 1fr }
+ #database-values>div { padding-inline:10px }
+ #database-values dd { font-size:14px }
+}
+@media(max-width:805px){
+ .caption .view-divider {display:none}
+ .caption { flex-wrap:wrap; height:auto; padding-block:5px; gap:4px 10px }
+ .caption .target, .source-choice { margin:0 }
+ .view-tabs { height:36px; margin-left:auto }
+ .view-tabs button[aria-selected=true]::after {bottom:0}
+ .screen { margin-left:auto }
+ .sheet-scroll {min-height:310px}
+ .sheet-column {max-width:100%}
+ .server-scroll table { min-width:625px }
+ .config-tools { flex-wrap:wrap; row-gap:6px }
+ .source-directory { flex:1 1 100% }
+ .config-tools .spacer { display:none }
+ .config-tools .find { flex:1 }
+}
+@media(max-width:660px){
+ .caption .view-tabs { order:3; margin-left:0; flex:1 }
+ .caption .screen {order:4}
+ .caption .brand { margin-right:auto }
+ .caption .target, .source-choice {width:166px}
+ .caption .target {padding-inline:5px; gap:6px}
+ .source-choice select {font-size:12px}
+ .sheet-scroll #database-values { grid-template-columns:1fr 1fr; gap:10px }
+ #database-values>div {border:0; padding:0}
+ #database-values>div:last-child {grid-column:1/-1}
+ .times {grid-template-columns:1fr}
+ .config-foot { height:auto; padding-block:7px; flex-wrap:wrap; gap:4px }
+ #config-panel {--label:83px; --pad:12px}
+ .sheet-scroll header code {font-size:11px}
+ .sheet-scroll header {gap:6px}
+ .source-directory code {font-size:11px}
+}
+@media(max-width:360px) {
+ .view-tabs button {padding-inline:6px}
+ .source-choice {width:145px}
+ .caption {gap:3px 5px}
+ .caption .target {width:auto}
+}
+
+</style>
+<link rel="stylesheet" href="checks-prototype.css">
+<link rel="stylesheet" href="release-log-prototype.css">
+<body>
+<svg style="display:none" aria-hidden="true"><defs><symbol id="iDatabase" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol><symbol id="iFileUp" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></symbol><symbol id="iCircleDot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="iMaximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol><symbol id="iMinimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol><symbol id="iMaximize2" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></symbol><symbol id="iMinimize2" viewBox="0 0 24 24"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></symbol><symbol id="iFiles" viewBox="0 0 24 24"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></symbol><symbol id="iArrowDownToLine" viewBox="0 0 24 24"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></symbol><symbol id="iArrowDownToDot" viewBox="0 0 24 24"><path d="M12 2v14"/><path d="m19 9-7 7-7-7"/><circle cx="12" cy="21" r="1"/></symbol><symbol id="iArrowDownFromLine" viewBox="0 0 24 24"><path d="M19 3H5"/><path d="M12 21V7"/><path d="m6 15 6 6 6-6"/></symbol><symbol id="iChevronsDown" viewBox="0 0 24 24"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></symbol><symbol id="iChevronsLeft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5"/><path d="m18 17-5-5 5-5"/></symbol><symbol id="iPause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol><symbol id="iCirclePause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="10" x2="10" y1="15" y2="9"/><line x1="14" x2="14" y1="15" y2="9"/></symbol><symbol id="iCirclePlay" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></symbol><symbol id="iCircleStop" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol><symbol id="iSquare" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol><symbol id="iFolderInput" viewBox="0 0 24 24"><path d="M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1"/><path d="M2 13h10"/><path d="m9 16 3-3-3-3"/></symbol><symbol id="iFolderPlus" viewBox="0 0 24 24"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol><symbol id="iFolderClosed" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M2 10h20"/></symbol><symbol id="iPackageOpen" viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"/></symbol><symbol id="iFileText" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol><symbol id="iTextWrap" viewBox="0 0 24 24"><path d="m16 16-3 3 3 3"/><path d="M3 12h14.5a1 1 0 0 1 0 7H13"/><path d="M3 19h6"/><path d="M3 5h18"/></symbol><symbol id="iWrapText" viewBox="0 0 24 24"><path d="m16 16-3 3 3 3"/><path d="M3 12h14.5a1 1 0 0 1 0 7H13"/><path d="M3 19h6"/><path d="M3 5h18"/></symbol><symbol id="iCopy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="iCircleX" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol><symbol id="iEraser" viewBox="0 0 24 24"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21"/><path d="m5.082 11.09 8.828 8.828"/></symbol><symbol id="iSettings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="iFilter" viewBox="0 0 24 24"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"/></symbol><symbol id="iListFilter" viewBox="0 0 24 24"><path d="M2 5h20"/><path d="M6 12h12"/><path d="M9 19h6"/></symbol><symbol id="iFileSearch" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/></symbol><symbol id="iCpu" viewBox="0 0 24 24"><path d="M12 20v2"/><path d="M12 2v2"/><path d="M17 20v2"/><path d="M17 2v2"/><path d="M2 12h2"/><path d="M2 17h2"/><path d="M2 7h2"/><path d="M20 12h2"/><path d="M20 17h2"/><path d="M20 7h2"/><path d="M7 20v2"/><path d="M7 2v2"/><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol><symbol id="iPlay" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol><symbol id="iTerminalSquare" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2"/><path d="M11 13h4"/><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/></symbol><symbol id="iLogs" viewBox="0 0 24 24"><path d="M3 5h1"/><path d="M3 12h1"/><path d="M3 19h1"/><path d="M8 5h1"/><path d="M8 12h1"/><path d="M8 19h1"/><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/></symbol><symbol id="iBraces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol><symbol id="iClock3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></symbol><symbol id="iFileStack" viewBox="0 0 24 24"><path d="M11 21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1"/><path d="M16 16a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1"/><path d="M21 6a2 2 0 0 0-.586-1.414l-2-2A2 2 0 0 0 17 2h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1z"/></symbol><symbol id="iArchive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol><symbol id="iFolderSync" viewBox="0 0 24 24"><path d="M9 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v.5"/><path d="M12 10v4h4"/><path d="m12 14 1.535-1.605a5 5 0 0 1 8 1.5"/><path d="M22 22v-4h-4"/><path d="m22 18-1.535 1.605a5 5 0 0 1-8-1.5"/></symbol><symbol id="iShield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol><symbol id="iZap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol><symbol id="iCheck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="iChevronDown" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="iChevronUp" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol><symbol id="iChevronRight" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="iChevronLeft" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="iChevronsUpDown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol><symbol id="iArrowRight" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol><symbol id="iArrowLeft" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol><symbol id="iCircleCheck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="iCircleAlert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol><symbol id="iBox" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="iPackage" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol><symbol id="iPackageCheck" viewBox="0 0 24 24"><path d="M12 22V12"/><path d="m16 17 2 2 4-4"/><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 8.997 5.148"/></symbol><symbol id="iFileBox" viewBox="0 0 24 24"><path d="M14.5 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.8"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M11.7 14.2 7 17l-4.7-2.8"/><path d="M3 13.1a2 2 0 0 0-.999 1.76v3.24a2 2 0 0 0 .969 1.78L6 21.7a2 2 0 0 0 2.03.01L11 19.9a2 2 0 0 0 1-1.76V14.9a2 2 0 0 0-.97-1.78L8 11.3a2 2 0 0 0-2.03-.01z"/><path d="M7 17v5"/></symbol><symbol id="iFileArchive" viewBox="0 0 24 24"><path d="M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 12v-1"/><path d="M8 18v-2"/><path d="M8 7V6"/><circle cx="8" cy="20" r="2"/></symbol><symbol id="iFilePlus2" viewBox="0 0 24 24"><path d="M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M14 19h6"/><path d="M17 16v6"/></symbol><symbol id="iPaperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol><symbol id="iPlus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol><symbol id="iTrash2" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="iFileCode" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/></symbol><symbol id="iFolderOpen" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></symbol><symbol id="iFolderCog" viewBox="0 0 24 24"><path d="M10.3 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.98a2 2 0 0 1 1.69.9l.66 1.2A2 2 0 0 0 12 6h8a2 2 0 0 1 2 2v3.3"/><path d="m14.305 19.53.923-.382"/><path d="m15.228 16.852-.923-.383"/><path d="m16.852 15.228-.383-.923"/><path d="m16.852 20.772-.383.924"/><path d="m19.148 15.228.383-.923"/><path d="m19.53 21.696-.382-.924"/><path d="m20.772 16.852.924-.383"/><path d="m20.772 19.148.924.383"/><circle cx="18" cy="18" r="3"/></symbol><symbol id="iFolderSearch" viewBox="0 0 24 24"><path d="M10.7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v4.1"/><path d="m21 21-1.9-1.9"/><circle cx="17" cy="17" r="3"/></symbol><symbol id="iSearch" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol><symbol id="iSettings2" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol><symbol id="iServer" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol><symbol id="iSun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol><symbol id="iMoon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol><symbol id="iSunMedium" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/><path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/><path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/></symbol><symbol id="iEllipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="iTerminal" viewBox="0 0 24 24"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></symbol><symbol id="iMinus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="iX" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol><symbol id="iRefreshCw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="iRotateCcw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="iRotateCw" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol><symbol id="iCable" viewBox="0 0 24 24"><path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z"/><path d="M17 21v-2"/><path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10"/><path d="M21 21v-2"/><path d="M3 5V3"/><path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z"/><path d="M7 5V3"/></symbol><symbol id="iNetwork" viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></symbol><symbol id="iClipboardCheck" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol><symbol id="iActivity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol><symbol id="iMonitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol><symbol id="iCloudUpload" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></symbol><symbol id="iRocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></symbol><symbol id="iLockKeyhole" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect x="3" y="10" width="18" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol><symbol id="iLockKeyholeOpen" viewBox="0 0 24 24"><circle cx="12" cy="16" r="1"/><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 9.33-2.5"/></symbol><symbol id="iShieldCheck" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="iPencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol><symbol id="iBlocks" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></symbol><symbol id="iHardDrive" viewBox="0 0 24 24"><path d="M10 16h.01"/><path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M21.946 12.013H2.054"/><path d="M6 16h.01"/></symbol><symbol id="iSlidersHorizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol><symbol id="iTriangleAlert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="iCode2" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol><symbol id="iCircleDashed" viewBox="0 0 24 24"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></symbol><symbol id="iHammer" viewBox="0 0 24 24"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></symbol><symbol id="iEye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="iHistory" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol><symbol id="iExternalLink" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol><symbol id="iScrollText" viewBox="0 0 24 24"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol><symbol id="iDot" viewBox="0 0 24 24"><circle cx="12.1" cy="12.1" r="1"/></symbol><symbol id="iCheckCheck" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol><symbol id="iListChecks" viewBox="0 0 24 24"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></symbol><symbol id="iFileCog" viewBox="0 0 24 24"><path d="M15 8a1 1 0 0 1-1-1V2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8z"/><path d="M20 8v12a2 2 0 0 1-2 2h-4.182"/><path d="m3.305 19.53.923-.382"/><path d="M4 10.592V4a2 2 0 0 1 2-2h8"/><path d="m4.228 16.852-.924-.383"/><path d="m5.852 15.228-.383-.923"/><path d="m5.852 20.772-.383.924"/><path d="m8.148 15.228.383-.923"/><path d="m8.53 21.696-.382-.924"/><path d="m9.773 16.852.922-.383"/><path d="m9.773 19.148.922.383"/><circle cx="7" cy="18" r="3"/></symbol><symbol id="iCog" viewBox="0 0 24 24"><path d="M11 10.27 7 3.34"/><path d="m11 13.73-4 6.93"/><path d="M12 22v-2"/><path d="M12 2v2"/><path d="M14 12h8"/><path d="m17 20.66-1-1.73"/><path d="m17 3.34-1 1.73"/><path d="M2 12h2"/><path d="m20.66 17-1.73-1"/><path d="m20.66 7-1.73 1"/><path d="m3.34 17 1.73-1"/><path d="m3.34 7 1.73 1"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="8"/></symbol><symbol id="iCircleHelp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol><symbol id="iWorkflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol></defs></svg>
+<main id="desktop">
+ <header class="caption">
+  <div class="brand">
+   <svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true">
+    <path fill="#4cc2ff" d="M16 1 30 8.5 16 16 2 8.5Z"/><path d="M2 10.4 15 17.5V31L2 24Z" fill="#0067c0"/><path d="M17 17.5 30 10.4V24L17 31Z" fill="#0a8bbd"/>
+    <path d="m8.6 5 14 7.5v6.7" stroke="#fff" stroke-opacity=".97" stroke-width="2.5" fill="none"/>
+   </svg>
+   <h1>PlantUMES <span>发版控制台</span></h1>
+  </div>
+  <i class="vr"></i>
+  <button class="target" data-act="targets" title="查看服务器"><i class="dot"></i>生产环境 <span>PROD</span><svg class="ic" aria-hidden="true" width="14" height="14"><use href="#iChevronDown"/></svg></button>
+  <label class="source-choice" hidden>
+   <svg class="ic" aria-hidden="true" width="15" height="15"><use href="#iFolderOpen"/></svg>
+   <select id="source-choice" aria-label="查看配置来源"></select>
+   <svg class="ic" aria-hidden="true" width="14" height="14"><use href="#iChevronDown"/></svg>
+  </label>
+  <i class="vr view-divider"></i>
+  <div class="view-tabs" role="tablist" aria-label="工作区">
+   <button id="release-tab" role="tab" aria-controls="release-panel" aria-selected="true"><svg class="ic" aria-hidden="true" width="16" height="16"><use href="#iRocket"/></svg>发版</button>
+   <button id="config-tab" role="tab" aria-controls="config-panel" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iSettings2"/></svg>配置</button>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="screen">
+   <button data-act="theme" id="theme" title="切换明暗主题"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iSunMedium"/></svg> 浅色模式</button>
+   <button data-act="fullscreen" id="fullscreen" title="切换全屏"><svg class="ic" aria-hidden="true" width="16" height="16"><use href="#iMaximize"/></svg> 全屏</button>
+   <i class="vr"></i>
+   <div class="utility">
+    <button data-act="more" aria-expanded="false" aria-controls="menu" title="更多设置" aria-label="更多设置"><svg class="ic" aria-hidden="true" width="20" height="20"><use href="#iEllipsis"/></svg></button>
+    <div id="menu" role="group" aria-label="配置和目录" hidden>
+     <button data-act="config"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iFileCog"/></svg>打开配置</button>
+     <button data-act="configdir"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iFolderCog"/></svg>配置目录</button>
+     <button data-act="reload"><svg class="ic" aria-hidden="true" width="16" height="16"><use href="#iRotateCw"/></svg>重新加载配置</button>
+     <hr>
+     <button data-act="folder"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iFolderOpen"/></svg>打开产物</button>
+     <button data-act="logs"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iFileText"/></svg>打开日志目录</button>
+    </div>
+   </div>
+
+  </div>
+ </header>
+ <div id="release-panel" role="tabpanel" aria-labelledby="release-tab">
+ <div class="commands" role="toolbar" aria-label="常用操作">
+  <div class="tools checks">
+   <button data-act="check"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iClipboardCheck"/></svg>环境检查</button>
+   <button data-act="connect"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iCable"/></svg>测试连接</button>
+   <button data-act="service"><svg class="ic" aria-hidden="true" width="18" height="18"><use href="#iActivity"/></svg>服务状态</button>
+   <button data-act="version"><svg class="ic" aria-hidden="true" width="16" height="16"><use href="#iRefreshCw"/></svg>刷新版本</button>
+  </div>
+  <div class="log-comparison">
+   <span>日志样式</span>
+   <div class="log-variants" role="group" aria-label="日志样式对比">
+    <button data-look="guide" aria-pressed="true"><svg class="ic" width="15" height="15" aria-hidden="true"><use href="#iWorkflow"/></svg>图标分组</button>
+    <button data-look="label" aria-pressed="false"><svg class="ic" width="15" height="15" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14"/></svg>标题底色</button>
+    <button data-look="original" aria-pressed="false">原版</button>
+   </div>
+  </div>
+ </div>
+ <section class="surface work" aria-label="发版操作">
+  <div class="setup">
+   <div class="versions">
+    <div class="value"><span>本地客户端</span><b id="local">PLU_V1.9.10</b></div>
+    <div class="value"><span>服务器 MES</span><b id="remote">PLU_V1.9.9</b></div>
+    <label class="value"><span>目标版本</span><span class="input"><input id="target" spellcheck="false" maxlength="28" autocomplete="off" value="PLU_V1.9.10" placeholder="输入版本号"></span></label>
+   </div>
+   <div class="uploads" role="group" aria-label="额外文件">
+    <div class="zone front" data-kind="0">
+     <button class="pick" data-act="front" title="添加前端文件，不支持 EXE" aria-label="添加前端文件">
+      <svg class="ic" aria-hidden="true" width="18" height="18"><use href="#iFileUp"/></svg><span class="zone-label"><b>前端文件</b><span class="hint">拖入或点击上传</span></span>
+     </button>
+     <button class="manage" data-manage="0" aria-label="管理前端文件" hidden>管理</button>
+     <input id="front-files" type="file" multiple hidden>
+    </div>
+    <div class="zone jar" data-kind="1">
+     <button class="pick" data-act="jar" title="添加后端文件，只支持 JAR" aria-label="添加后端 JAR">
+      <svg class="ic" aria-hidden="true" width="18" height="18"><use href="#iFileUp"/></svg><span class="zone-label"><b>后端 JAR</b><span class="hint">拖入或点击上传</span></span>
+     </button>
+     <button class="manage" data-manage="1" aria-label="管理后端 JAR" hidden>管理</button>
+     <input id="jar-files" type="file" multiple accept=".jar" hidden>
+    </div>
+   </div>
+  </div>
+
+  <div class="workflow">
+   <nav id="steps" aria-label="发版步骤">
+    <button data-act="build" class="btn step"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iHammer"/></svg>编译打包</button>
+    <svg class="ic" aria-hidden="true" width="16" height="16"><use href="#iChevronRight"/></svg>
+    <button data-act="pack" class="btn step"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iPackage"/></svg>替换生成</button>
+    <svg class="ic" aria-hidden="true" width="16" height="16"><use href="#iChevronRight"/></svg>
+    <button data-act="publish" class="btn step"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iRocket"/></svg><span>执行发版</span></button>
+   </nav>
+
+   <i class="vr"></i>
+   <div class="now" id="now" aria-live="polite"></div>
+   <button data-act="stop" id="stop" class="btn"><svg class="ic" aria-hidden="true" width="13" height="13"><use href="#iSquare"/></svg>停止任务</button>
+  </div>
+ </section>
+ <section class="surface console" aria-label="执行日志">
+  <div class="loghead">
+   <div class="logtabs">
+    <h2><svg class="ic" aria-hidden="true" width="19" height="19"><use href="#iTerminal"/></svg>执行日志</h2>
+    <i class="vr"></i>
+    <div role="tablist" aria-label="日志类型" class="tabs">
+     <button role="tab" data-tab="all" aria-selected="true">总览</button>
+     <button role="tab" data-tab="client" aria-selected="false">前端编译</button>
+     <button role="tab" data-tab="server" aria-selected="false">后端编译</button>
+    </div>
+   </div>
+   <div class="logtools">
+    <label class="find"><svg class="ic" aria-hidden="true" width="15" height="15"><use href="#iSearch"/></svg><input id="search" type="search" placeholder="搜索日志" aria-label="搜索日志"><kbd>Ctrl+F</kbd></label>
+    <button id="follow" data-act="follow" aria-pressed="true"><svg class="ic" aria-hidden="true" width="15" height="15"><use href="#iCheck"/></svg>自动滚动</button>
+    <i class="vr"></i>
+    <button data-act="copy"><svg class="ic" aria-hidden="true" width="15" height="15"><use href="#iCopy"/></svg>复制</button>
+    <button data-act="clear"><svg class="ic" aria-hidden="true" width="15" height="15"><use href="#iTrash2"/></svg>清空</button>
+   </div>
+  </div>
+  <div class="viewport" id="output" tabindex="0" role="tabpanel" aria-label="日志内容"><div id="entries"></div></div>
+ </section>
+ <footer class="bottom">
+  <span class="state" id="state"></span><i class="vr"></i>
+  <span id="runtime"></span><div class="spacer"></div>
+  <span class="preview"><svg class="ic" aria-hidden="true" width="14" height="14"><use href="#iShieldCheck"/></svg>仅模拟演示</span>
+  <button data-act="reset"><svg class="ic" aria-hidden="true" width="14" height="14"><use href="#iRotateCcw"/></svg>重新演示</button>
+ </footer>
+ </div>
+ <section id="config-panel" role="tabpanel" aria-labelledby="config-tab" hidden>
+  <div class="config-tools">
+   <div class="source-directory"><svg class="ic" aria-hidden="true" width="16" height="16"><use href="#iFolderOpen"/></svg><code id="source-path"></code></div>
+   <div class="spacer"></div>
+   <span class="readonly"><svg class="ic" aria-hidden="true" width="14" height="14"><use href="#iLockKeyhole"/></svg>只读</span>
+   <label class="find"><svg class="ic" aria-hidden="true" width="15" height="15"><use href="#iSearch"/></svg><input id="config-search" type="search" autocomplete="off" placeholder="搜索配置" aria-label="搜索配置"><kbd>Ctrl+F</kbd></label>
+  </div>
+  <div class="sheet-scroll" tabindex="0" aria-label="配置内容">
+   <section id="database-view" class="surface data-band">
+    <header><h2><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iDatabase"/></svg>数据库</h2><code>database.config</code></header>
+    <dl id="database-values"></dl>
+   </section>
+   <div class="surface sheet-grid">
+    <div class="sheet-column">
+     <section id="server-view">
+      <header><h2><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iServer"/></svg>发布服务器</h2><span id="server-count"></span><code id="server-origin"></code></header>
+      <div class="server-scroll">
+       <table aria-label="发布服务器">
+        <thead><tr><th>服务器</th><th>主机地址</th><th>SSH 端口</th><th>服务名</th><th>部署目录</th></tr></thead>
+        <tbody id="server-rows"></tbody>
+       </table>
+      </div>
+     </section>
+     <section id="deploy-view">
+      <header><h2><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iPackage"/></svg>发布参数</h2></header>
+      <dl class="pairs" id="release-parameters"></dl>
+      <dl class="pairs times" id="wait-times"></dl>
+     </section>
+    </div>
+    <div class="sheet-column">
+     <section id="build-view">
+      <header><h2><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iHammer"/></svg>本地构建</h2><code>release.config</code></header>
+      <dl class="pairs" id="build-values"></dl>
+     </section>
+     <section id="version-view">
+      <header><h2><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iFileCode"/></svg>版本与文件</h2></header>
+      <dl class="pairs" id="version-values"></dl>
+      <div id="file-rules"></div>
+     </section>
+    </div>
+   </div>
+   <div id="config-empty" class="empty" hidden>未找到匹配的配置项</div>
+  </div>
+  <footer class="config-foot">
+   <span id="snapshot-label"></span>
+   <span id="snapshot-note"><svg class="ic" aria-hidden="true" width="14" height="14"><use href="#iShieldCheck"/></svg>仅查看配置，不切换发版目标</span>
+  </footer>
+ </section>
+
+</main>
+<dialog id="popup" aria-labelledby="pop-title">
+ <header><h2 id="pop-title"></h2><button data-act="close" aria-label="关闭"><svg class="ic" aria-hidden="true" width="17" height="17"><use href="#iX"/></svg></button></header>
+ <section id="content"></section><div id="popactions"></div>
+</dialog>
+<output id="message" hidden></output>
+
+<script src="checks-prototype.js"></script>
+<script src="release-log-prototype.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const icon=(k,n=16)=>'<svg class="ic" width="'+n+'" height="'+n+'" aria-hidden="true"><use href="#i'+k+'"/></svg>';
+const args=new URL(location.href).searchParams;
+// stage=release-logs 为替换生成和发版交互稿。旧的操作日志、样式和发版场景链接继续可用。
+const previewRelease=args.get('stage')==='release-logs'||(!args.has('stage')&&!args.has('look')&&!args.has('action')&&!args.has('scenario')&&!args.has('variant')&&location.hash!=='#config');
+const previewChecks=previewRelease || args.has('variant') || (!args.has('stage') && !args.has('look') && location.hash!=='#config');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(s,k,p=false)=>'<button class="btn '+(p?'primary':'')+'" data-act="'+k+'">'+s+'</button>';
+const row=(a,b)=>'<div class="row"><span>'+a+'</span><span>'+b+'</span></div>';
+const el=k=>$('[data-act="'+k+'"]');
+const popup=$('#popup'), target=$('#target'), historyBox=$('#output'), search=$('#search');
+let sample=[[],[]];
+const root=document.documentElement, base='PLU_V1.9.9', planned='PLU_V1.9.10';
+let theme=(args.get('theme')??(previewChecks?'dark':'light'))==='dark'?'dark':'light',phase='built',job=null,tab='all',following=true,log=[],local=base,remote=base,progress=0,clock=40146,elapsed=0,editing=false,notice;
+const running=()=>['building','packing','deploy'].includes(phase);
+const plan=()=>target.value.trim();
+function setTheme(){
+ root.dataset.theme=theme;
+ $('#theme').innerHTML=theme==='dark'?icon('SunMedium',17)+'浅色模式':icon('Moon',16)+'深色模式';
+}
+const tm=n=>[Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60].map(k=>String(k).padStart(2,'0')).join(':');
+const entries=$('#entries');
+let selected=null;
+const matchesTab=r=>tab===(r.cat==='前端'?'client':r.cat==='后端'?'server':'all');
+function write(cat,text,style='',seconds=1,title='',ico=''){
+ clock+=seconds;
+ log.push({id:log.length,time:tm(clock),cat,text,style,title,ico});
+}
+function header(text,title,ico){write('系统',text,'heading',0,title,ico)}
+function endStep(result){
+ const step=log.findLast(row=>row.style==='heading'&&row.title==='进行中');
+ if(step)step.title=result;
+}
+function checkResult(label,message,seconds=1){write(label,message,'check',seconds)}
+const encoded=s=>{
+ const str=String(s),t=search.value.trim();if(!t)return esc(str);
+ const exp=t.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+ return str.split(new RegExp('('+exp+')','ig')).map((part,i)=>i%2?'<mark>'+esc(part)+'</mark>':esc(part)).join('');
+};
+function shown(){
+ let term=search.value.trim().toLowerCase();
+ return log.filter(r=>matchesTab(r)&&(!term||(r.time+' '+r.cat+' '+r.text+' '+r.title).toLowerCase().includes(term)));
+}
+function logMessage(r) {
+ const parts = r.style === 'path' ? r.text.split(/\s+→\s+/) : [];
+ if (parts.length !== 2) return encoded(r.text);
+ return '<span class="mapping"><span>' + encoded(parts[0]) + '</span><span>→</span><span>' + encoded(parts[1]) + '</span></span>';
+}
+function renderEntry(r,next){
+ if(r.flow)return releaseLogs.html(r,next,selected===r);
+ if(r.run)return checks.html(r,selected===r);
+ const time='<time>'+encoded(r.time)+'</time>';
+ const row=(css,content)=>'<div data-entry="'+r.id+'" class="'+css+(selected===r?' picked':'')+'">'+time+content+'</div>';
+ const message='<span class="text '+r.style+'">'+logMessage(r)+'</span>';
+ const major=r.style==='heading', check=r.style==='check';
+ if(tab!=='all'){
+  const marker=r.style==='ok'?icon('CircleCheck',13):'<i></i>';
+  return row('logline','<span class="source" style="--kind:var(--'+(tab==='client'?'mem':'io')+')"><span class="marker">'+marker+'</span>'+encoded(r.cat)+'</span>'+message);
+ }
+ if(entries.dataset.look==='original'){
+  const heading=text=>row('original-line heading','<span>'+encoded(text)+'</span>');
+  const detail=row('original-line','<span><span class="source-name">系统</span>'+message+'</span>');
+  if(major)return heading(r.text);
+  if(check)return heading(r.cat)+detail;
+  if(r.style==='preparation')return heading('发布准备　'+r.text);
+  return detail;
+ }
+ const topic=(glyph,label)=>'<span class="topic">'+icon(glyph,15)+encoded(label)+'</span>';
+ if(major)return row('phase-line',topic(r.ico,r.text)+'<span class="duration">'+encoded(r.title)+'</span>');
+ if(check)return row('event-line',topic('Check',r.cat)+message);
+ if(r.style==='preparation')return row('event-line preparation',topic('Server',r.cat)+message);
+ const end=!next||next.run||['heading','check','preparation'].includes(next.style);
+ return row('detail-line'+(end?' end':''),message);
+}
+function drawLogs(){
+ const rows=shown(),pos=historyBox.scrollTop;
+ entries.innerHTML=rows.map((r,i)=>renderEntry(r,rows[i+1])).join('')||
+  '<p class="empty">'+(search.value?'没有匹配的日志':'当前没有日志')+'</p>';
+ historyBox.scrollTop=following?historyBox.scrollHeight:pos;
+}
+function setLook(look){
+ const choices=$$('.log-variants button');
+ entries.dataset.look=choices.some(b=>b.dataset.look===look)?look:'guide';
+ choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===entries.dataset.look)));
+ selected=null;
+ if(tab!=='all')setTab('all');
+ else drawLogs();
+}
+entries.addEventListener('click',event=>{
+ const line=event.target.closest('[data-entry]');
+ if(!line||!window.getSelection().isCollapsed)return;
+ const record=log[Number(line.dataset.entry)];
+ if(record.run){
+  const name=event.target.closest('[data-item]')?.dataset.item;
+  selected=selected===record&&record.run.selection===name?null:record;
+  record.run.selection=name;
+  drawLogs();
+  return;
+ }
+ selected=selected===record?null:record;
+ $$('#entries [data-picked]').forEach(node=>node.removeAttribute('data-picked'));
+ $$('#entries .picked').forEach(node=>node.classList.remove('picked'));
+ if(selected)line.classList.add('picked');
+});
+
+function notify(txt){
+ clearTimeout(notice);let t=$('#message');t.textContent=txt;t.hidden=false;notice=setTimeout(()=>t.hidden=true,2700)
+}
+function setTab(k){
+ if(tab!==k)selected=null;
+ tab=k;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tab)));drawLogs()
+}
+function openPopup(title,html,buttons='',wide=false){
+ popup.classList.toggle('wide',wide);$('#pop-title').textContent=title;$('#content').innerHTML=html;$('#popactions').innerHTML=buttons||btn('关闭','close');if(!popup.open)popup.showModal()
+}
+function render(){
+ const n=({start:0,building:0,built:1,packing:1,ready:2,deploy:2,done:3,paused:2})[phase];
+ const busy=running()||!!checks?.active;
+ $$('#steps .step').forEach((button,i)=>{
+  const current=i===n;
+  button.disabled=busy || i>n || (n===3 && i!==0) || (phase==='paused' && i!==2);
+  button.classList.toggle('past', i<n);
+  button.classList.toggle('ready',current);
+  if (current) button.setAttribute('aria-current','step');
+  else button.removeAttribute('aria-current');
+ });
+ $('#steps [data-act=publish] span').textContent=phase==='paused'?'继续发版':'执行发版';
+
+ const state={
+  start:['准备就绪',editing?'目标版本已改动，请重新编译':'确认目标版本后开始编译','accent','CircleDot'],
+  building:['正在编译','前端和后端并行编译','accent','Hammer'],
+  built:['编译成功','可直接生成发布包，或先添加额外文件','net','CircleCheck'],
+  packing:['正在生成发布包','下载备份并核对文件','accent','Package'],
+  ready:['发布包已生成','等待确认发布到 7 台服务器','net','CircleCheck'],
+  deploy:['MES-PRD-0'+(progress+1)+' 正在上传',progress+' / 7 台已完成','accent','CloudUpload'],
+  paused:['已暂停',progress+' / 7 台已完成，可继续发版','io','CirclePause'],
+  done:['发布成功','7 台服务器均已通过验证','net','CircleCheck']
+ }[phase];
+ let rail=['deploy','paused'].includes(phase)?'<span class="progress">'+Array.from({length:7},(_,i)=>'<i class="'+(i<progress?'ok':i===progress&&phase==='deploy'?'live':'')+'"></i>').join('')+'</span>':'';
+ $('#now').innerHTML=icon(state[3],17)+'<span class="what"><b>'+state[0]+'</b><span class="next">'+state[1]+'</span></span>'+rail;
+ $('#now').style.setProperty('--feedback','var(--'+state[2]+')');
+ $('#state').innerHTML='<i class="dot" style="background:var(--'+state[2]+')"></i>'+['待编译','待生成','待发版','已完成'][n];
+ if(running()||phase==='paused')$('#state').innerHTML='<i class="dot" style="background:var(--'+state[2]+')"></i>'+({building:'编译中',packing:'打包中',deploy:'发布中',paused:'已暂停'})[phase];
+ $('#stop').disabled=!busy;
+ $('#stop').innerHTML=phase==='deploy'?icon('Pause',15)+'暂停后续发布':icon('Square',13)+'停止任务';
+ $('#runtime').innerHTML=icon('Clock3',14)+'耗时 '+tm(elapsed);
+ $('#local').textContent=local;$('#local').title=local;$('#remote').textContent=remote;$('#remote').title=remote;
+ target.readOnly=busy||phase==='paused';
+ el('reload').disabled=locked();
+ if(checks)checks.render(phase);
+ if(releaseLogs)releaseLogs.status();
+ updateZones();
+ drawLogs();
+}
+let buildRows=[];
+function buildStart(){
+ header('编译打包','进行中','Hammer');
+ if(previewRelease){
+  buildRows=['代码更新','版本替换','前端编译','后端打包'].map((label,index)=>{
+   write(label,'','flow',[2,1,0,0][index]);
+   const entry=log.at(-1);
+   entry.flow={key:'build-'+entry.id,label,text:'',state:index<2?'ok':'live'};
+   return entry;
+  });
+ }else{
+  write('代码','正在更新代码','',2);
+  write('版本',local===plan()?'本地客户端已是目标版本 '+local:'本地客户端版本已更新　'+local+' → '+plan());
+  write('编译','前端和后端开始并行编译','',0);
+ }
+ write('前端','MSBuild 15.0　PlantUMesClient.sln　/　Debug · Any CPU');
+ write('后端','Maven 3.9　mvn clean package -DskipTests','',0);
+}
+function buildFinish(){
+ write('前端','PlantU.BOMM  →  PlantU.BOMM\\bin\\Debug\\PlantU.BOMM.dll','path',4);
+ write('前端','PlantU.COMM  →  PlantU.COMM\\bin\\Debug\\PlantU.COMM.dll','path',8);
+ write('后端','mes-core  →  target\\mes-core.jar','path',4);
+ write('后端','打包完成，已生成 7 个 JAR。','ok',5);
+ if(previewRelease)buildRows[3].flow.state='ok';
+ else write('编译','后端打包完成','ok',0);
+ write('前端','PlantU.WAFM  →  CUST.WAFM\\bin\\Debug\\PlantU.WAFM.dll','path',4);
+ write('前端','PlantU.WIPM  →  PlantU.WIPM\\bin\\Debug\\PlantU.WIPM.dll','path',4);
+ write('前端','已核对 21 个项目的编译输出，全部通过。','ok');
+ if(previewRelease)buildRows[2].flow.state='ok';
+ else write('编译','前端编译完成','ok',0);
+ local=plan();phase='built';elapsed=34;
+ endStep(previewRelease?'编译完成':'34 秒');
+}
+function packStart(){
+ header('替换生成','进行中','Package');
+ write('备份','正在备份 MES-PRD-01 的发布文件','',0);
+ write('备份','服务器文件备份完成，ZIP 1 个，JAR 7 个','',5);
+}
+function packFinish(){
+ write('打包','生成完成，前端替换 20 个、新增 '+sample[0].length+' 个，后端 '+(7+sample[1].length)+' 个 JAR','ok',3);
+ elapsed=42;phase='ready';
+ endStep('8 秒');
+}
+function seed(mode){
+ phase='start';progress=0;editing=false;sample=[[],[]];target.value=planned;local=remote=base;log=[];selected=null;elapsed=0;clock=13*3600+26*60+46;tab='all';search.value='';
+ write('发布准备','生产环境','preparation',0);
+ write('版本','本地客户端 '+local+'　MES '+remote,'',0);
+ if(mode==='checks'){
+  setTab('all');
+  checks.seed();
+  return;
+ }
+ checkResult('环境检查','MSBuild、JDK、Maven 和工程文件检查通过',2);
+ checkResult('测试连接','数据库、SSH 和服务状态检查成功',2);
+ checkResult('服务状态','7 台服务正常，0 台异常',5);
+ checkResult('刷新版本','本地客户端 '+local+'　MES '+remote,4);
+ clock+=51;
+ if(mode!=='start'){buildStart();buildFinish()}
+ if(['ready','review','deploy','done'].includes(mode)){clock+=3;packStart();packFinish()}
+ if(mode==='review'){
+  checkResult('服务状态','7 台服务正常，0 台异常',16);
+  clock+=5;packStart();packFinish();
+ }
+ if(mode==='done'){
+  clock+=8;
+  header('执行发版','3 分 44 秒','Rocket');
+  write('发版','生产环境　目标版本 '+plan()+'　共 7 台服务器','',0);
+  for(let i=1;i<=7;i++)write('服务','[MES-PRD-0'+i+'] 部署完成，服务已确认 active','ok',32);
+  remote=local;progress=7;elapsed+=224;phase='done';
+  write('版本','7 台服务器均已通过验证，MES 版本已更新到 '+remote,'ok',0);
+ }
+ if(mode==='deploy'){
+  header('执行发版','进行中','Rocket');
+  for(let i=1;i<=3;i++)write('服务','MES-PRD-0'+i+'   部署完成，服务运行正常。','ok',31);
+  write('服务','MES-PRD-04   服务已停止。','',7);write('上传','MES-PRD-04   正在上传 PlantUMesClient.ZIP 和后端 JAR。');
+  phase='deploy';progress=3;elapsed=143;
+ }
+ setTab('all');render()
+}
+
+const dot=(text,c='net')=>'<span class="state"><i style="--c:var(--'+c+')"></i>'+text+'</span>';
+function serverBox(){
+ let active=['deploy','paused'].includes(phase);
+ const status=i=>active?i<progress?dot('部署完成'):i===progress&&phase==='deploy'?dot('上传中','accent'):dot('等待发布','ink-3'):dot('运行中');
+ openPopup(active?'逐台部署进度':'服务状态 · 生产环境',Array.from({length:7},(_,i)=>row('MES-PRD-0'+(i+1),status(i))).join(''));
+}
+function updateServers(){if(popup.open&&$('#pop-title').textContent==='逐台部署进度')serverBox()}
+function invalidate(){
+ if (phase==='ready' || phase==='done') {
+  phase=phase==='ready'?'built':'start';
+  progress=0;
+  write('提示','额外文件已变更，请重新生成发布包。');
+ }
+}
+const zones = $$('.zone');
+const fileLabels = ['前端文件', '后端 JAR'];
+const fileRules = ['前端额外文件不支持 EXE。', '后端额外文件只支持 JAR。'];
+const locked = () => running() || phase === 'paused' || !!checks?.active;
+let managing = null;
+
+function updateZones() {
+ zones.forEach((zone, i) => {
+  const names = sample[i];
+  const hasFiles = names.length > 0;
+  const label = zone.querySelector('.hint');
+  zone.classList.toggle('filled',hasFiles);
+  zone.querySelector('.manage').hidden = !hasFiles;
+  zone.querySelectorAll('button,input').forEach(control => control.disabled = locked());
+  label.textContent = hasFiles ? names[names.length-1] + (names.length > 1 ? ' 等' : '') : '拖入或点击上传';
+  zone.querySelector('.pick').title = (hasFiles ? names.join('\n') + '\n点击继续添加。' : '') + fileRules[i];
+ });
+}
+function fileError(message) {
+ if (managing!==null) {
+  $('#file-error').textContent = message;
+ } else if (message) {
+  notify(message);
+ }
+}
+function chooseExtra(i) {
+ if (locked()) return;
+ const input = zones[i].querySelector('input');
+ input.value = '';
+ input.click();
+}
+function acceptExtra(i,files) {
+ if (locked()) return;
+ const rejected = [], added = new Map();
+ for (const file of files) {
+  const name = file.name;
+  if (i ? !/\.jar$/i.test(name) : /\.exe$/i.test(name)) {
+   rejected.push(name);
+   continue;
+  }
+  added.set(name.toLowerCase(),name);
+ }
+ if (added.size) {
+  sample[i] = sample[i].filter(name => !added.has(name.toLowerCase())).concat([...added.values()]);
+  invalidate();
+  for (const name of added.values()) write(i?'后端':'前端','已添加额外文件　'+name,'path',0);
+  render();
+  if (managing===i) drawManager();
+  $('#message').hidden=true;
+ }
+ fileError(rejected.length ? fileRules[i]+'已忽略 '+rejected.join('、') : '');
+}
+function openManager(i) {
+ if (locked()) return;
+ managing = i;
+ openPopup('管理'+fileLabels[i],
+  '<button class="extra-drop" data-act="browse">'+icon('FileUp',18)+'拖入或点击继续添加</button>'+
+  '<div id="picked"></div><div id="file-error" role="alert"></div>'+
+  '<p class="subnote">'+fileRules[i]+'同名文件以最后一次添加的为准。预览仅读取文件名。</p>',
+  btn('清空','clear-files')+btn('完成','close',true));
+ bindDrop($('.extra-drop'),i);
+ drawManager();
+}
+function drawManager() {
+ const names = sample[managing];
+ $('#picked').innerHTML = names.map((name,j)=>
+   '<div class="row">'+icon(managing?'Package':'FileCode',16)+'<span>'+esc(name)+'</span>'+
+   '<button data-exclude="'+j+'" aria-label="移除 '+esc(name)+'">移除</button></div>'
+ ).join('') || '<p>尚未添加额外文件</p>';
+ el('clear-files').disabled = names.length===0;
+}
+function removeExtra(index) {
+ if (locked() || managing===null) return;
+ const names = sample[managing];
+ if (!names.length) return;
+ const removed = index===null ? names.splice(0) : names.splice(index,1);
+ if (!removed.length) return;
+ invalidate();
+ write(managing?'后端':'前端',index===null ? '已清空额外'+fileLabels[managing] : '已移除额外文件　'+removed[0],'',0);
+ render();
+ drawManager();
+ fileError('');
+}
+function bindDrop(element,i) {
+ element.addEventListener('dragover', event => {
+  event.preventDefault();
+  if (locked() || !event.dataTransfer.types.includes('Files')) {
+   event.dataTransfer.dropEffect='none';
+   return;
+  }
+  event.dataTransfer.dropEffect='copy';
+  element.classList.add('over');
+ });
+ element.addEventListener('dragleave', event => {
+  if (!element.contains(event.relatedTarget)) element.classList.remove('over');
+ });
+ element.addEventListener('drop', event => {
+  event.preventDefault();
+  element.classList.remove('over');
+  acceptExtra(i,event.dataTransfer.files);
+ });
+}
+zones.forEach((zone,i)=>{
+ bindDrop(zone,i);
+ zone.querySelector('input').addEventListener('change',e=>acceptExtra(i,e.target.files));
+});
+popup.addEventListener('close',()=>{
+ if (managing!==null && !sample[managing].length) zones[managing].querySelector('.pick').focus();
+ managing=null;
+});
+
+
+function stop(){
+ clearTimeout(job);job=null;
+ if(phase==='building'&&previewRelease){
+  for(const entry of buildRows){
+   if(entry.flow.state!=='live')continue;
+   entry.flow.state='hold';
+   entry.text=entry.flow.text='已停止';
+  }
+  if(local!==plan()){
+   buildRows[1].flow.state='hold';
+   buildRows[1].text=buildRows[1].flow.text='已恢复原版本';
+  }
+  phase='start';endStep('已停止');render();return;
+ }
+ if(phase==='deploy'){
+ phase='paused';progress++;elapsed+=32;write('服务','MES-PRD-0'+progress+' 已完成验证。','ok',22);
+ if(progress>=7)return finish();
+ endStep('已暂停');
+ write('提示','后续部署已暂停。继续发版将从 MES-PRD-0'+(progress+1)+' 开始。');
+ }else{phase=phase==='packing'?'built':'start';endStep('已停止');write('提示','当前模拟任务已停止。')}
+ render()
+}
+function finish(){
+ phase='done';remote=local;progress=7;
+ endStep('已完成');
+ write('版本','7 台服务器均已通过验证，MES 版本已更新到 '+remote+'。','ok');
+ render();updateServers();
+}
+function deployOne(){
+ phase='deploy';let server='MES-PRD-0'+(progress+1);
+ write('发版','['+server+'] 开始部署','',10);
+ render();updateServers();
+ job=setTimeout(()=>{
+  write('服务','['+server+'] 部署完成，服务已确认 active','ok',22);
+  progress++;elapsed+=32;if(progress===7)finish();else deployOne()
+ },1650)
+}
+function follow(b){
+ following=b;el('follow').setAttribute('aria-pressed',String(b));if(b)historyBox.scrollTop=historyBox.scrollHeight
+}
+function simulateCheck(k){
+ if(checks && k!=='reload')return checks.start(k);
+ if(k==='check'){
+ checkResult('环境检查','MSBuild、JDK、Maven 和工程文件检查通过');
+ }else if(k==='connect'){
+ checkResult('测试连接','数据库、SSH 和服务状态检查成功');
+ }else if(k==='service'){
+ checkResult('服务状态',phase==='deploy'?'已获取当前部署进度':'7 台服务正常，0 台异常');serverBox()
+ }else if(k==='version'){
+ checkResult('刷新版本','本地客户端 '+local+'　MES '+remote);
+ }else if(k==='reload'){
+ write('系统','重新加载了示例配置，目标为生产环境的 7 台服务器。');notify('已加载示例配置')
+ }
+ search.value='';setTab('all');follow(true);
+}
+function showSample(k){
+ const [title,folder,content]={
+ configdir:['配置目录','Config\\','release.config<br>database.config'],
+ folder:['发布产物','output\\DEMO\\',phase==='ready'||phase==='done'||progress?'client\\PlantUMesClient.ZIP<br>server\\':'发布包将在替换生成完成后写入此目录。'],
+ logs:['日志目录','log\\','release_YYYYMMDD.log<br>build_frontend_YYYYMMDD.log<br>build_backend_YYYYMMDD.log']
+ }[k];
+ openPopup(title,'<p><code>'+folder+'</code></p><hr class="tinyline"><p>'+content+'</p><p class="subnote">目录示意，未打开本机文件。</p>')
+}
+function action(k){
+ if(releaseLogs?.handle(k))return;
+ if(checks && k==='stop' && checks.active)return checks.stop();
+ if(checks && ['build','pack','publish','reload','empty','reset'].includes(k))checks.detach();
+ if (menu.contains(el(k))) showMenu(false,true);
+ if (k==='config') return changePage(true,true);
+ if (k==='reload' && showingConfig()) return refreshSheet(true);
+ if (k==='configdir' && showingConfig() && snapshot) {
+  const source=snapshot.sources.find(s=>s.id===sourceId);
+  return openPopup('配置目录','<p><code>'+esc(source.dir)+'</code></p><hr class="tinyline"><p>release.config<br>database.config'+(source.local?'<br>release.local.config':'')+'</p>');
+ }
+ if(['check','connect','service','version','reload'].includes(k))return simulateCheck(k);
+ if(['configdir','folder','logs'].includes(k))return showSample(k);
+ switch(k){
+  case 'theme':theme=theme==='dark'?'light':'dark';setTheme();break;
+  case 'fullscreen':{
+   try{
+     let request=document.fullscreenElement?document.exitFullscreen():root.requestFullscreen();
+     request.catch(()=>notify('可按 F11 切换浏览器全屏'))
+   }catch{notify('可按 F11 切换浏览器全屏')}
+   break;
+  }
+  case 'reset':clearTimeout(job);$('#message').hidden=true;follow(true);seed('start');break;
+  case 'close':popup.close();break;
+  case 'targets':serverBox();break;
+  case 'more':showMenu(menu.hidden);break;
+  case 'front':chooseExtra(0);break;
+  case 'jar':chooseExtra(1);break;
+  case 'browse':chooseExtra(managing);break;
+  case 'clear-files':removeExtra(null);break;
+  case 'build':if(!plan()){target.focus();notify('请填写目标版本');break}
+   editing=false;progress=0;elapsed=0;phase='building';setTab('all');search.value='';follow(true);buildStart();render();job=setTimeout(()=>{buildFinish();render()},1350);break;
+  case 'pack':phase='packing';progress=0;setTab('all');search.value='';follow(true);packStart();render();job=setTimeout(()=>{packFinish();render()},1100);break;
+  case 'publish':openPopup(phase==='paused'?'继续发布到生产环境':'确认发布到生产环境',row('MES 版本',esc(remote)+' → '+esc(plan()))+row('发布范围',phase==='paused'?'剩余 '+(7-progress)+' 台服务器':'7 台服务器'),btn('取消','close')+btn('模拟发版','go',true));break;
+  case 'go':popup.close();search.value='';setTab('all');follow(true);header(phase==='paused'?'继续发版':'执行发版','进行中','Rocket');deployOne();break;
+  case 'stop':stop();break;
+  case 'follow':follow(!following);break;
+  case 'copy':{
+   let text=shown().filter(r=>!selected||r===selected).map(r=>r.run?checks.copyText(r,r===selected):[r.time,r.cat,r.text,r.title].filter(Boolean).join('  ')).join('\n');
+   if(!text){notify('没有可复制的日志');break}
+   try{navigator.clipboard.writeText(text).then(()=>notify('已复制当前日志')).catch(()=>copyBox(text))}catch{copyBox(text)}break
+  }
+  case 'clear':if(!log.length)break;openPopup('清空日志显示','<p>清空当前预览中的全部日志，不影响本地文件。</p>',btn('取消','close')+btn('清空','empty',true));break;
+  case 'empty':log=[];selected=null;search.value='';render();popup.close();break;
+ }
+}
+function copyBox(value){openPopup('复制日志','<textarea aria-label="日志文本" style="width:100%;height:22vh" readonly>'+esc(value)+'</textarea>');$('textarea').select()}
+document.addEventListener('click',ev=>{
+ const item=ev.target.closest('button');if(!item||item.disabled)return;
+ const d=item.dataset;
+ if(d.look){setLook(d.look);return}
+ if(d.tab){setTab(d.tab);return}
+ if(d.manage!==undefined){openManager(+d.manage);return}
+ if(d.exclude!==undefined){removeExtra(+d.exclude);return}
+ if(d.act)action(d.act);
+});
+document.addEventListener('keydown',ev=>{
+ if(!popup.open&&ev.key==='Escape'&&selected){selected=null;drawLogs()}
+ if(!popup.open&&ev.ctrlKey&&ev.key.toLowerCase()==='f'){ev.preventDefault();const box=showingConfig()?configSearch:search;box.focus();box.select()}
+ if(!popup.open&&ev.key==='Enter'&&ev.target===target&&!el('build').disabled)action('build')
+ if(ev.target===historyBox&&['PageUp','Home','ArrowUp'].includes(ev.key))follow(false)
+});
+document.addEventListener('fullscreenchange',()=>el('fullscreen').innerHTML=document.fullscreenElement?icon('Minimize',16)+'退出全屏':icon('Maximize',16)+'全屏');
+target.addEventListener('input',()=>{if(running())return;editing=phase!=='start'||editing;phase='start';progress=0;render()});
+search.oninput=()=>{selected=null;drawLogs()};
+historyBox.addEventListener('wheel',ev=>{if(ev.deltaY<0&&following&&historyBox.scrollHeight>historyBox.clientHeight)follow(false)},{passive:true});
+document.addEventListener('dragover',ev=>ev.preventDefault());document.addEventListener('drop',ev=>ev.preventDefault());
+const toggle = el('more');
+const menu = $('#menu');
+function showMenu(visible, focus=false) {
+ menu.hidden = !visible;
+ toggle.setAttribute('aria-expanded',String(visible));
+ if (focus) (visible ? el('config') : toggle).focus();
+}
+document.addEventListener('click',e=>{
+ if (!e.target.closest('[data-act=more]')) showMenu(false);
+});
+document.addEventListener('focusin',e=>{
+ if (!e.target.closest('.utility')) showMenu(false);
+});
+document.addEventListener('keydown',e=>{
+ if (e.key==='Escape' && !menu.hidden) {
+  e.preventDefault();
+  showMenu(false,true);
+ }
+ if (e.target===toggle && e.key==='ArrowDown') {
+  e.preventDefault();
+  showMenu(true,true);
+ } else if (menu.contains(e.target) && ['ArrowUp','ArrowDown','Home','End'].includes(e.key)) {
+  const entries=$$('#menu button:enabled');
+  let index=entries.indexOf(e.target)+(e.key==='ArrowUp'?-1:1);
+  if (e.key==='Home') index=0;
+  if (e.key==='End') index=entries.length-1;
+  e.preventDefault();
+  entries[(index+entries.length)%entries.length].focus();
+ }
+});
+
+// Only the local display snapshot can supply real configuration values.
+const pageTabs = $$('.view-tabs button');
+const configSearch = $('#config-search');
+const sourceChoice = $('#source-choice');
+const sheet = $('.sheet-scroll');
+let snapshot, sourceId = 'package', snapshotRequest;
+let savedOffset = 0, savedSheet = 0;
+const showingConfig = () => !$('#config-panel').hidden;
+const exampleView = previewChecks || args.get('sample') === '1';
+function sampleSnapshot() {
+ const make = (id, label, count, prefix) => ({
+  id, label, dir:id==='package' ? 'publish-packages\\PlantUMESReleaseConsole_V1.0.2\\Config' : 'Config',
+  db:{provider:'Oracle',host:prefix+'.20',port:1521,database:'MES_DEMO',program:'MESClient'},
+  servers:Array.from({length:count},(_,i)=>({
+   name:'MES-PRD-0'+(i+1),host:prefix+'.'+(31+i),port:22,service:'mes-server',path:'/opt/plantumes/build'
+  })),
+  deploy:{zip:'PlantUMesClient.ZIP',stop:10,start:5,connect:10,operation:60},
+  build:{
+   work:'D:/Projects/PlantUMES',tool:'SVN',solution:'D:/Projects/PlantUMES/client/MESClient/PlantUMesClient.sln',
+   frontend:'D:/Projects/PlantUMES/client/PlantUMesClient/bin/Debug',
+   pom:'D:/Projects/PlantUMES/server/plantu.parent/pom.xml',backend:'D:/Projects/PlantUMES/server/build/ulib',
+   msbuild:'D:/Tools/MSBuild/15.0/Bin',jdk:'D:/Tools/jdk-10.0.2',maven:'D:/Tools/apache-maven-3.6.3'
+  },
+  version:{
+   file:'D:/Projects/PlantUMES/client/PlantUMesClient/frmLogin.cs',
+   prefix:'PLU_V',pattern:'PLU_V\\d+\\.\\d+\\.\\d+',
+   files:['PlantUMesClient.exe',...'ALAM BOMM COMM DRVW EAMM EDCA EDIM ETCM FMBM GLBL INVM ORDM PRCM RCPM SCRM SVCM UTLT WAFM WIPM'.split(' ').map(v=>'PlantU.'+v+'.dll')],
+   ignore:['PlantUMesInstaller','PlantUMesUpdater','Charts','Reports']
+  }
+ });
+ return {sources:[make('package','发版包 · 生产环境',7,'192.0.2'),make('project','项目根目录',1,'198.51.100')]};
+}
+function loadSnapshot() {
+ if (exampleView || location.protocol!=='file:') return Promise.resolve(sampleSnapshot());
+ return new Promise(resolve=>{
+  const script = document.createElement('script');
+  delete window.releaseViewData;
+  script.src='./config.local.js?t='+Date.now();
+  script.onload = script.onerror = () => {
+   const local=window.releaseViewData;
+   delete window.releaseViewData;
+   script.remove();
+   resolve(local?.sources?.length ? local : sampleSnapshot());
+  };
+  document.head.append(script);
+ });
+}
+async function refreshSheet(reload=false) {
+ if (snapshotRequest) return snapshotRequest;
+ snapshotRequest = loadSnapshot();
+ snapshot = await snapshotRequest;
+ snapshotRequest = null;
+ sourceChoice.replaceChildren(...snapshot.sources.map(s=>new Option(s.label,s.id)));
+ if (!snapshot.sources.some(r=>r.id===sourceId)) sourceId=snapshot.sources[0].id;
+ sourceChoice.value=sourceId;
+ renderSheet();
+ if (reload) notify(snapshot.generated ? '已重新读取本地配置快照' : '本地快照不可用，当前显示示例数据');
+}
+function changePage(config,focus=false) {
+ if (config!==showingConfig()) {
+  if (config) savedOffset=historyBox.scrollTop;
+  else savedSheet=sheet.scrollTop;
+ }
+ $('#release-panel').hidden=config;
+ $('#config-panel').hidden=!config;
+ $('.target').hidden=config;
+ $('.source-choice').hidden=!config;
+ pageTabs.forEach((t,i)=>{
+  const active=i===Number(config);
+  t.setAttribute('aria-selected',String(active));
+  t.tabIndex=active?0:-1;
+  if (active && focus) t.focus();
+ });
+ if (config) {
+  if (!snapshot) refreshSheet();
+  else sheet.scrollTop=savedSheet;
+ } else historyBox.scrollTop=following?historyBox.scrollHeight:savedOffset;
+ if ((location.hash==='#config')!==config) history.replaceState(null,'',config?'#config':'#release');
+}
+function field(label,value,divider=false) {
+ const text=value==null||value==='' ? '<span class="muted">未配置</span>' : esc(value);
+ return '<div'+(divider?' data-break':'')+'><dt>'+esc(label)+'</dt><dd>'+text+'</dd></div>';
+}
+const fieldList=items=>items.map(args=>field(...args)).join('');
+function fileGroup(label,files) {
+ if (!files.length) return '<dl class="pairs">'+field(label,'无')+'</dl>';
+ return '<details><summary><span>'+esc(label)+'</span><span class="disclose">'+icon('ChevronRight',14)+'查看清单</span></summary>'+
+  '<div class="file-list">'+files.map(name=>'<span>'+esc(name)+'</span>').join('')+'</div></details>';
+}
+function renderSheet() {
+ const active=snapshot.sources.find(s=>s.id===sourceChoice.value);
+ const {db,servers,deploy,build,version}=active;
+ $('#source-path').textContent=active.dir;
+ $('#snapshot-label').textContent=snapshot.generated
+  ? '本地快照　'+new Date(snapshot.generated).toLocaleString('zh-CN',{hour12:false})
+  : '示例数据';
+ $('#server-origin').textContent=active.local?'release.local.config':'release.config';
+ $('#database-values').innerHTML=fieldList([
+  ['数据库类型',db.provider],['主机地址',db.host],['端口',db.port],
+  [db.provider==='Oracle'?'服务名':'数据库名',db.database],['程序名',db.program]
+ ]);
+ $('#server-rows').innerHTML=servers.map(s=>'<tr>'+[s.name,s.host,s.port,s.service,s.path]
+  .map(v=>'<td>'+esc(v||'未配置')+'</td>').join('')+'</tr>').join('');
+ const paths = new Set(servers.map(s=>s.path));
+ const shared=paths.size===1 ? servers[0]?.path?.replace(/\/+$/,'') : '';
+ const folder=shared ? shared+'/' : paths.size>1 ? '各服务器部署目录/' : '';
+ $('#release-parameters').innerHTML=fieldList([
+  ['前端压缩包',folder && deploy.zip ? folder+'UpgradeFile/'+deploy.zip : deploy.zip],
+  ['后端 JAR 目录',folder ? folder+'ulib' : '']
+ ]);
+ $('#wait-times').innerHTML=fieldList([['停止等待',deploy.stop],['启动等待',deploy.start],
+  ['连接超时',deploy.connect],['操作超时',deploy.operation]].map(([k,v])=>[k,v+' 秒']));
+ $('#build-values').innerHTML=fieldList([
+  ['工作目录',build.work],['代码更新',build.tool],
+  ['前端方案',build.solution,true],['前端输出',build.frontend],
+  ['后端 POM',build.pom],['后端输出',build.backend],
+  ['MSBuild',build.msbuild,true],['JDK',build.jdk],['Maven',build.maven]
+ ]);
+ $('#version-values').innerHTML=fieldList([['版本文件',version.file],['版本前缀',version.prefix],['匹配规则',version.pattern]]);
+ $('#file-rules').innerHTML=fileGroup('默认替换文件',version.files)+fileGroup('忽略模块',version.ignore);
+ filterSheet();
+}
+function filterSheet() {
+ const term=configSearch.value.trim().toLowerCase();
+ const match=el=>el.textContent.toLowerCase().includes(term);
+ sheet.classList.toggle('filtered',Boolean(term));
+ for(const group of sheet.querySelectorAll('section')) {
+  const all=!term||match(group.querySelector('header')) || !!(group.querySelector('thead') && match(group.querySelector('thead')));
+  const rows=[...group.querySelectorAll('tbody tr,dl>div,details')];
+  const band=group.id==='database-view';
+  const visible=all||rows.some(match);
+  group.hidden=!visible;
+  rows.forEach(item=>{
+   item.hidden=!band && !all && !match(item);
+   if(item.tagName==='DETAILS') {
+    if(term && item.dataset.wasOpen===undefined) item.dataset.wasOpen=String(item.open);
+    if(term) item.open=match(item.querySelector('.file-list'));
+    else if(item.dataset.wasOpen!==undefined) {
+     item.open=item.dataset.wasOpen==='true';
+     delete item.dataset.wasOpen;
+    }
+   }
+  });
+ }
+ const total=$$('#server-rows tr').length;
+ const shown=$$('#server-rows tr:not([hidden])').length;
+ $('#server-count').textContent=(shown===total?total:shown+' / '+total)+' 台';
+ for(const c of $$('.sheet-column')) c.hidden=!c.querySelector('section:not([hidden])');
+ $('.sheet-grid').hidden=!$('.sheet-column:not([hidden])');
+ $('#config-empty').hidden=!!sheet.querySelector('section:not([hidden])');
+ sheet.scrollTop=0;
+}
+sourceChoice.addEventListener('change',()=>{
+ sourceId=sourceChoice.value;
+ configSearch.value='';
+ renderSheet();
+});
+configSearch.addEventListener('input',filterSheet);
+pageTabs.forEach((tab,i)=>{
+ tab.addEventListener('click',()=>changePage(i===1));
+ tab.addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+  e.preventDefault();
+  changePage(e.key==='Home'?false:e.key==='End'?true:i===0,true);
+ });
+});
+window.addEventListener('hashchange',()=>changePage(location.hash==='#config'));
+
+
+const checks=previewChecks ? createChecksPrototype({
+ args,icon,encoded,tm,drawLogs,render,embedded:previewRelease,
+ recordAt:id=>log[id],
+ createRecord(label,replace){
+  if(replace && log.at(-1)===replace){
+   log.pop();
+   clock=replace.run.clock-1;
+  }
+  search.value='';selected=null;
+  follow(true);setTab('all');
+  write(label,'','operation');
+  return {record:log.at(-1),clock,local,remote};
+ },
+ updateTime(start,seconds){
+  elapsed=seconds;clock=start+seconds;
+  $('#runtime').innerHTML=icon('Clock3',14)+'耗时 '+tm(elapsed);
+ }
+}) : null;
+const releaseLogs=previewRelease ? createReleaseLogPrototype({
+ args,icon,encoded,esc,tm,render,drawLogs,openPopup,btn,row,plan,checks,
+ get files(){return sample},
+ get phase(){return phase},
+ get theme(){return theme},
+ get local(){return local},
+ get remote(){return remote},
+ get clock(){return clock},
+ get following(){return following},
+ get selectedTab(){return tab},
+ clearJob(){clearTimeout(job);job=null},
+ overview(){search.value='';follow(true);setTab('all')},
+ base(){
+  seed('start');
+  log.length=2;
+  clock=13*3600+26*60+50;
+  buildStart();buildFinish();
+  return log.length;
+ },
+ get length(){return log.length},
+ replace(from,rows,state){
+  const key=selected?.flow?.key;
+  log.splice(from);
+  for(const flow of rows){
+   clock=flow.at;
+   write(flow.label,flow.text,flow.heading?'heading':'flow',0,'',flow.icon);
+   log.at(-1).flow=flow;
+  }
+  if(key)selected=log.find(r=>r.flow?.key===key)??null;
+  clock=state.at;phase=state.phase;progress=state.completed;elapsed=state.elapsed;
+  remote=state.remote;
+  render();
+ }
+}) : null;
+if(checks)new ResizeObserver(()=>{
+ if(following)historyBox.scrollTop=historyBox.scrollHeight;
+}).observe(historyBox);
+setTheme();setLook(args.get('look'));
+if(releaseLogs)releaseLogs.seed();
+else seed(checks?'checks':args.get('stage')||'review');
+changePage(location.hash==='#config');
+
+
+})();
+</script></body></html>

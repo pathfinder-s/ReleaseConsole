@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日志查询优化建议</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f7fa;
+      color: #202833;
+      font: 15px/1.7 "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+    }
+    .page {
+      width: min(920px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 44px;
+    }
+    header, section {
+      background: #fff;
+      border: 1px solid #dce3ec;
+      border-radius: 8px;
+    }
+    header {
+      padding: 26px 28px;
+      margin-bottom: 14px;
+    }
+    section {
+      padding: 22px 24px;
+      margin-top: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+    p { margin: 8px 0; }
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+    li { margin: 7px 0; }
+    strong { font-weight: 700; }
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #eef2f7;
+      border: 1px solid #d7dee8;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      margin-top: 12px;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid #dce3ec;
+      text-align: left;
+      vertical-align: top;
+      word-break: break-word;
+    }
+    th { background: #f0f4f8; }
+    .lead {
+      margin: 0;
+      color: #5b6778;
+      font-size: 16px;
+    }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .summary div {
+      padding: 14px;
+      border: 1px solid #dce3ec;
+      border-radius: 8px;
+      background: #f9fbfd;
+    }
+    .summary b {
+      display: block;
+      margin-bottom: 4px;
+      color: #145d91;
+      font-size: 16px;
+    }
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 4px solid #1d72aa;
+      background: #edf6fc;
+      color: #23465f;
+      border-radius: 4px;
+    }
+    .good { color: #0b6f48; font-weight: 700; }
+    .warn { color: #a05a00; font-weight: 700; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 20px, 920px); padding-top: 18px; }
+      header, section { padding: 18px; }
+      h1 { font-size: 24px; }
+      .summary { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>日志查询优化建议</h1>
+      <p class="lead">目标不是把日志全丢给服务器搜，也不是把所有日志都下载到本地。更合理的方式是：先用轻量信息缩小范围，再只下载必要内容，本地完成完整查询和展示。</p>
+      <div class="summary">
+        <div>
+          <b>服务器少干活</b>
+          默认只做文件列表、属性读取和必要的小范围探测。
+        </div>
+        <div>
+          <b>本地做匹配</b>
+          完整匹配、排序、高亮、上下文展示都在本机完成。
+        </div>
+        <div>
+          <b>按范围下载</b>
+          只下载候选文件或命中文件，不傻下所有日志。
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>一句话方案</h2>
+      <p><strong>不要全量远程 grep，也不要下载所有文件；先用时间和轻量探测把范围压小，再下载必要内容到本地查询。</strong></p>
+      <p class="note">这样对用户更容易解释：工具不会默认在服务器上做重扫描，服务器只承担必要的轻量定位工作。</p>
+    </section>
+
+    <section>
+      <h2>默认查询流程</h2>
+      <ol>
+        <li><strong>列文件：</strong>通过 SSH/SFTP 获取日志目录下的文件名、大小、最后修改时间。</li>
+        <li><strong>读头尾：</strong>每个相关文件只读取头部和尾部小块，判断这个文件大概覆盖的日志时间。</li>
+        <li><strong>缩小候选：</strong>根据用户选择的时间范围，只保留可能相关的日志文件。</li>
+        <li><strong>候选很少：</strong>如果候选文件不超过 2 个，直接下载到本地缓存后搜索。</li>
+        <li><strong>候选很多：</strong>先在服务器上用低优先级 <code>rg -l</code> 做限时、限文件数探测，只判断哪些文件可能命中。</li>
+        <li><strong>下载必要内容：</strong>只下载命中文件，或只下载对应时间片段。</li>
+        <li><strong>本地展示：</strong>完整匹配、排序、高亮、上下文展示都在本地做。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>为什么这样更合理</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>方式</th>
+            <th>问题</th>
+            <th>建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>远程全量 grep / awk</td>
+            <td>会直接占用服务器 CPU 和 IO，用户可能不能接受。</td>
+            <td><span class="warn">不作为默认方案。</span></td>
+          </tr>
+          <tr>
+            <td>下载所有日志</td>
+            <td>网络传输大，本地缓存大，第一次查询很慢。</td>
+            <td><span class="warn">也不作为默认方案。</span></td>
+          </tr>
+          <tr>
+            <td>轻量定位后下载必要内容</td>
+            <td>实现复杂一些，但服务器压力和下载量都可控。</td>
+            <td><span class="good">作为默认方案。</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>不同情况怎么处理</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>情况</th>
+            <th>处理方式</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>时间范围内只有 1 到 2 个候选文件</td>
+            <td>直接下载这些文件到本地缓存，本地搜索。</td>
+          </tr>
+          <tr>
+            <td>候选文件很多</td>
+            <td>远程只做低优先级命中文件探测，找到可能命中的文件后再下载。</td>
+          </tr>
+          <tr>
+            <td>用户点击 RID 抽取</td>
+            <td>优先使用查询结果里的服务器、文件和行号，从本地缓存或远程文件附近取内容。</td>
+          </tr>
+          <tr>
+            <td>本地已有缓存</td>
+            <td>文件大小和修改时间没变时，直接复用缓存，不重复下载。</td>
+          </tr>
+          <tr>
+            <td>探测超时或候选过多</td>
+            <td>提示用户缩小时间范围，或明确确认后再做更大范围查询。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>对服务器的影响</h2>
+      <ul>
+        <li><strong>默认不在服务器上做完整匹配：</strong>服务器主要负责 list/stat、读小块、必要时判断哪些文件可能命中。</li>
+        <li><strong>远程探测必须受限：</strong>只有候选文件多时才启用，并且要低优先级、限时、限文件数。</li>
+        <li><strong>重活放在本地：</strong>下载后的完整搜索、日志块解析、排序和高亮都在本机做。</li>
+        <li><strong>可以解释给用户：</strong>工具不会私自进行大范围服务器扫描，必要的远程探测也会受控。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>落地顺序</h2>
+      <ol>
+        <li>先做文件 manifest：文件名、大小、mtime、头尾时间。</li>
+        <li>按时间范围筛候选文件。</li>
+        <li>实现本地缓存和本地搜索。</li>
+        <li>候选文件少时直接下载后搜。</li>
+        <li>候选文件多时再加远程 <code>rg -l</code> 低优先级探测。</li>
+        <li>RID 抽取改为优先使用命中文件和行号附近内容。</li>
+      </ol>
+      <p class="note">这是一套折中方案：服务器不承担完整搜索，本地也不盲目下载全部日志。</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# PlantUMES Release Console database config
+# Copy this file to Config/database.config and fill the database credentials.
+{
+  "provider": "oracle",
+  "host": "host",
+  "port": 1521,
+  "database": "service",
+  "programName": "MESClient",
+  "username": "",
+  "password": ""
+}

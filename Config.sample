@@ -1,0 +1,79 @@
+﻿# PlantUMES Release Console 閰嶇疆
+# 鏂囦欢鍚嶏細Config/release.config
+# 杞欢涓荤晫闈㈢偣鍑烩€滄墦寮€閰嶇疆鈥濈紪杈戞湰鏂囦欢锛屼繚瀛樺悗鍥炶蒋浠剁偣鍑烩€滈噸鏂板姞杞解€濄€?
+# 鏈湴璺緞寤鸿浣跨敤 /锛屼笉瑕佷娇鐢ㄥ弽鏂滄潬锛涜繙绋嬭矾寰勫繀椤讳互 / 寮€澶淬€?
+
+{
+  # 1. 鍩虹閰嶇疆
+  "workDir": "D:/work-space/wwdz/code/PlantUMES",
+
+  # 浠ｇ爜鏇存柊宸ュ叿锛歴vn / git / 鐣欑┖锛涚暀绌鸿〃绀虹紪璇戞墦鍖呭墠涓嶆洿鏂颁唬鐮?
+  # Requires git/svn command available on PATH.
+  "codeUpdateTool": "svn",
+
+  # 2. 鐗堟湰鑾峰彇/鏇挎崲
+  "versionUpdate": {
+    # 榛樿璇诲彇骞舵浛鎹?frmLogin.cs 閲岀殑 PLU_Vx.x.x
+    "searchFile": "D:/work-space/wwdz/code/PlantUMES/client/MESClient/PlantUMesClient/frmLogin.cs",
+    "versionRegex": "PLU_V\\d+\\.\\d+\\.\\d+",
+    "replacementPrefix": "PLU_V"
+  },
+
+  # 3. 缂栬瘧閰嶇疆
+  "build": {
+    "env": {
+      # msbuild 濉寘鍚?MSBuild.exe 鐨?Bin 鐩綍锛屽繀椤婚厤缃?
+      "msbuild": "D:/apps/vs2017/IDE/MSBuild/15.0/Bin",
+      # jdk 濉?JDK 鏍圭洰褰曪紝鐩綍涓嬪繀椤绘湁 bin/javac.exe锛屽繀椤婚厤缃?
+      "jdk": "D:/os-env/jdk-10.0.2",
+      # mvn 濉?Maven 鏍圭洰褰曪紝鐩綍涓嬪繀椤绘湁 bin/mvn.cmd锛屽繀椤婚厤缃?
+      "mvn": "D:/apache-maven-3.8.8"
+    },
+
+    # 鍓嶇 WinForms
+    "frontend": {
+      "solutionPath": "D:/work-space/wwdz/code/PlantUMES/client/MESClient/PlantUMesClientV2.0.sln",
+      # 缂栬瘧鍚?Client 鏂囦欢杈撳嚭鐩綍
+      "buildOutputDir": "D:/work-space/wwdz/code/PlantUMES/client/MESClient/PlantUMesClient/bin/Debug"
+    },
+
+    # 寮圭獥涓粯璁ゅ嬀閫夌殑 Client 鏇挎崲鏂囦欢锛屾枃浠跺悕闇€瑕佸甫鍚庣紑
+    "backend": {
+      "pomPath": "D:/work-space/wwdz/code/PlantUMES/server/plantu.parent/pom.xml",
+      "buildOutputDir": "D:/work-space/wwdz/code/PlantUMES/server/build/ulib"
+    }
+  },
+
+
+  # 瑙ｅ喅鏂规涓笉鍙備笌閲嶆柊鐢熸垚鐨勬ā鍧楀悕
+
+  # 鍚庣 Java
+  "remote": {
+    "updateFileName": "PlantUMesClient.ZIP",
+    "stopWaitSeconds": 20,
+    "startWaitSeconds": 60,
+    "connectTimeoutSeconds": 30,
+    "operationTimeoutSeconds": 300,
+
+    "servers": [
+      {
+        "name": "mes-1",
+        "serviceName": "plantu-mes",
+        "ssh": {
+          "host": "",
+          "port": 22,
+          "username": "",
+          "password": ""
+        },
+
+        "server": {
+          "buildPath": "/data/MesServerPRD"
+        }
+      }
+    ]
+  }
+}
+
+
+
+

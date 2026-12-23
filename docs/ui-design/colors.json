@@ -1,0 +1,88 @@
+{
+  "source": "https://github.com/Ray-lea/Argus/blob/v0.8.0/resources/theme.json",
+  "theme": "Argus v0.8.0",
+  "light": {
+    "window-bg": "#f3f3f3",
+    "ink": "#1b1c22",
+    "ink-2": "#5b5f6d",
+    "ink-3": "#8e92a0",
+    "accent": "#0067c0",
+    "on-accent": "#ffffff",
+    "layer": "rgb(255 255 255 / 0.5)",
+    "layer-strong": "rgb(255 255 255 / 0.78)",
+    "stroke": "rgb(0 0 0 / 0.075)",
+    "stroke-strong": "rgb(0 0 0 / 0.14)",
+    "control": "rgb(255 255 255 / 0.72)",
+    "control-hover": "rgb(250 250 250 / 0.55)",
+    "control-checked": "#ffffff",
+    "hover": "rgb(0 0 0 / 0.04)",
+    "press": "rgb(0 0 0 / 0.07)",
+    "flyout": "rgb(250 250 252 / 0.9)",
+    "scrim": "rgb(0 0 0 / 0.28)",
+    "scroll-thumb": "rgb(0 0 0 / 0.22)",
+    "cpu": "#0a8bbd",
+    "mem": "#6a52ec",
+    "io": "#c27a00",
+    "net": "#1f9d55",
+    "gpu": "#d6336c",
+    "danger": "#c42b1c",
+    "on-danger": "#ffffff"
+  },
+  "dark": {
+    "window-bg": "#202020",
+    "ink": "#f1f2f6",
+    "ink-2": "#a9adbb",
+    "ink-3": "#6f7384",
+    "accent": "#4cc2ff",
+    "on-accent": "#00213b",
+    "layer": "rgb(255 255 255 / 0.035)",
+    "layer-strong": "rgb(255 255 255 / 0.06)",
+    "stroke": "rgb(255 255 255 / 0.07)",
+    "stroke-strong": "rgb(255 255 255 / 0.12)",
+    "control": "rgb(255 255 255 / 0.06)",
+    "control-hover": "rgb(255 255 255 / 0.085)",
+    "control-checked": "rgb(255 255 255 / 0.12)",
+    "hover": "rgb(255 255 255 / 0.045)",
+    "press": "rgb(255 255 255 / 0.03)",
+    "flyout": "rgb(40 41 48 / 0.92)",
+    "scrim": "rgb(0 0 0 / 0.45)",
+    "scroll-thumb": "rgb(255 255 255 / 0.2)",
+    "cpu": "#46cff4",
+    "mem": "#9b8cff",
+    "io": "#f4b446",
+    "net": "#4fd18b",
+    "gpu": "#ff7aa8",
+    "danger": "#ff6a5c",
+    "on-danger": "#2a0400"
+  },
+  "usage": {
+    "version": "cpu",
+    "client": "mem",
+    "serverPackage": "io",
+    "running": "net",
+    "danger": "danger",
+    "selected": "accent 15%",
+    "primary": "accent",
+    "primaryLabel": "on-accent"
+  },
+  "layout": {
+    "body": 14,
+    "secondary": 13,
+    "metric": 32,
+    "radius": 8,
+    "unit": 16,
+    "details": 348
+  },
+  "fonts": {
+    "sans": [
+      "Segoe UI Variable Text",
+      "Segoe UI",
+      "Microsoft YaHei UI"
+    ],
+    "mono": [
+      "Cascadia Mono",
+      "Cascadia Code",
+      "Consolas"
+    ]
+  }
+}

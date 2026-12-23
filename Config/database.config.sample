@@ -1,0 +1,11 @@
+# PlantUMES Release Console database config
+# 复制到 Config/<环境>/database.config，填写本环境的数据库配置。
+{
+  "provider": "oracle",
+  "host": "host",
+  "port": 1521,
+  "database": "service",
+  "programName": "MESClient",
+  "username": "",
+  "password": ""
+}

@@ -1,0 +1,69 @@
+﻿{
+  "_璇存槑": "澶嶅埗鎴栫洿鎺ヤ慨鏀规湰鏂囦欢銆傝蒋浠朵富鐣岄潰鐐瑰嚮鈥滄墦寮€閰嶇疆鈥濆悗缂栬緫锛屼繚瀛樺悗鍥炲埌杞欢鐐瑰嚮鈥滈噸鏂板姞杞解€濄€?,
+  "workDir": "D:/work-space/wwdz/code/mesdev",
+  "_workDir": "mesdev 宸ヤ綔鐩綍锛屾墍鏈夌浉瀵硅矾寰勯兘鍩轰簬杩欎釜鐩綍銆?,
+  "svnExe": "svn",
+  "_svnExe": "SVN 鍛戒护璺緞銆傝嫢 svn 宸插姞鍏?PATH锛屽～ svn 鍗冲彲銆?,
+  "script": {
+    "_璇存槑": "缂栬瘧/鎵撳寘鑴氭湰锛岀浉瀵硅矾寰勫熀浜?workDir銆?,
+    "frontendBuildScript": "scripts/BuildOnly.bat",
+    "backendPackageScript": "scripts/BuildWafmServer.bat"
+  },
+  "versionUpdate": {
+    "_璇存槑": "褰撳墠鐗堟湰璇诲彇鍜岀洰鏍囩増鏈浛鎹㈤厤缃€傞粯璁よ鍙?frmLogin.cs 閲岀殑 PUVar.sClientVersion = \"PLU_V1.6.5\"銆?,
+    "searchRoot": "client/MESClient",
+    "fileNameContains": "frmLogin",
+    "versionRegex": "PLU_V\\d+\\.\\d+\\.\\d+",
+    "replacementPrefix": "PLU_V",
+    "backupBeforeModify": true,
+    "showCurrentVersionOnLoad": true
+  },
+  "frontend": {
+    "_璇存槑": "鍓嶇 ZIP 涓嬭浇銆佽В鍘嬨€佹浛鎹?DLL銆侀噸鏂板帇缂╅厤缃€?,
+    "mainModuleName": "PlantUMesClient",
+    "serverZipDownloadPath": "/remote/path/frontend.zip",
+    "localDownloadedZip": "MesdevReleaseTool/temp/frontend_server.zip",
+    "tempExtractDir": "MesdevReleaseTool/temp/frontend_extract",
+    "outputZipDir": "MesdevReleaseTool/release-output",
+    "outputZipNamePattern": "frontend_{version}_{datetime}_r{revision}.zip",
+    "dllMappings": [
+      {
+        "_璇存槑": "localDll 鏄湰鍦扮紪璇戜骇鐗╋紝zipTarget 鏄?ZIP 瑙ｅ帇鍚庣殑鐩稿璺緞銆?,
+        "localDll": "client/MESClient/PlantUMesClient/bin/Release/PlantUMesClient.exe",
+        "zipTarget": "PlantUMesClient.exe"
+      }
+    ]
+  },
+  "backend": {
+    "_璇存槑": "鍚庣鎵撳寘鍚庯紝浠?ulibDir 涓寜 jarPattern 鎵炬渶鏂?JAR銆?,
+    "ulibDir": "server/cust.wafm/ulib",
+    "jarPattern": "*.jar",
+    "outputJarDir": "MesdevReleaseTool/release-output"
+  },
+  "ssh": {
+    "_璇存槑": "SSH 閰嶇疆銆傜▼搴忓浐瀹氫娇鐢ㄥ瘑鐮佹柟寮忚繛鎺ユ湇鍔″櫒銆?,
+    "host": "",
+    "port": 22,
+    "username": "",
+    "password": ""
+  },
+  "remoteDeploy": {
+    "_璇存槑": "杩滅▼閮ㄧ讲璺緞鍜屽懡浠ゃ€傚厛涓婁紶鍒?remoteTempDir锛屽啀澶囦唤鏃ф枃浠讹紝鍐嶆浛鎹㈡寮忚矾寰勩€?,
+    "frontendDeployPath": "/app/deploy/frontend.zip",
+    "backendDeployPath": "/app/deploy/app.jar",
+    "remoteTempDir": "/tmp",
+    "backupDir": "/app/backup",
+    "frontendBackupNamePattern": "frontend_{datetime}.zip",
+    "backendBackupNamePattern": "backend_{datetime}.jar",
+    "restartCommand": "systemctl restart mesdev",
+    "statusCommand": "systemctl status mesdev"
+  },
+  "release": {
+    "_璇存槑": "鏈湴杈撳嚭鍜屾棩蹇楅厤缃€傛枃浠跺悕瑙勫垯鏀寔 {version}銆亄datetime}銆亄revision}銆?,
+    "outputDir": "MesdevReleaseTool/release-output",
+    "logDir": "MesdevReleaseTool/release-output/logs",
+    "backendJarNamePattern": "backend_{version}_{datetime}.jar",
+    "manifestNamePattern": "release_manifest_{version}_{datetime}_r{revision}.json",
+    "keepTempFiles": false
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "active": "uat",
+  "profiles": [
+    { "id": "uat", "name": "验收环境", "type": "UAT" },
+    { "id": "prd", "name": "生产环境", "type": "PROD" }
+  ]
+}

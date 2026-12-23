@@ -1,0 +1,598 @@
+﻿[08:48:41] 后端打包开始
+[08:48:41] 后端打包使用 JAVA_HOME=D:/os-env/jdk-10.0.2
+[08:48:41] > D:/os-env/apache-maven-3.6.3\bin\mvn.cmd -f "D:/work-space/wwdz/code/mesprd/server/plantu.parent/pom.xml" -DskipTests package
+[08:48:42] [INFO] Scanning for projects...
+[08:48:43] [WARNING] 
+[08:48:43] [WARNING] Some problems were encountered while building the effective model for cn.com.tmesis:cust.wafm:jar:0.0.1-SNAPSHOT
+[08:48:43] [WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.apache.axis2:axis2-kernel:jar -> duplicate declaration of version 1.7.9 @ line 243, column 21
+[08:48:43] [WARNING] 
+[08:48:43] [WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[08:48:43] [WARNING] 
+[08:48:43] [WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[08:48:43] [WARNING] 
+[08:48:43] [INFO] ------------------------------------------------------------------------
+[08:48:43] [INFO] Reactor Build Order:
+[08:48:43] [INFO] 
+[08:48:43] [INFO] plantu.parent                                                      [pom]
+[08:48:43] [INFO] plantu.custdb                                                      [jar]
+[08:48:43] [INFO] plantu.cust                                                        [jar]
+[08:48:43] [INFO] plantu.invm                                                        [jar]
+[08:48:43] [INFO] cust.wafm                                                          [jar]
+[08:48:43] [INFO] plantu.eism                                                        [jar]
+[08:48:43] [INFO] plantu.tcsm                                                        [jar]
+[08:48:43] [INFO] plantu.webservice                                                  [jar]
+[08:48:43] [INFO] cust.rspc                                                          [jar]
+[08:48:43] [INFO] 
+[08:48:43] [INFO] --------------------< cn.com.tmesis:plantu.parent >---------------------
+[08:48:43] [INFO] Building plantu.parent 3.0.1-SNAPSHOT                              [1/9]
+[08:48:43] [INFO] --------------------------------[ pom ]---------------------------------
+[08:48:43] [INFO] 
+[08:48:43] [INFO] --------------------< cn.com.tmesis:plantu.custdb >---------------------
+[08:48:43] [INFO] Building plantu.custdb 3.0.1-SNAPSHOT                              [2/9]
+[08:48:43] [INFO] --------------------------------[ jar ]---------------------------------
+[08:48:43] [INFO] 
+[08:48:43] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.custdb ---
+[08:48:43] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:43] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.custdb\src\main\resources
+[08:48:43] [INFO] 
+[08:48:43] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.custdb ---
+[08:48:43] [INFO] Nothing to compile - all classes are up to date
+[08:48:43] [INFO] 
+[08:48:43] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.custdb ---
+[08:48:43] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:43] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.custdb\src\test\resources
+[08:48:43] [INFO] 
+[08:48:43] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.custdb ---
+[08:48:43] [INFO] Not compiling test sources
+[08:48:43] [INFO] 
+[08:48:43] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.custdb ---
+[08:48:44] [INFO] Tests are skipped.
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.custdb ---
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.custdb ---
+[08:48:44] [INFO] Executing tasks
+[08:48:44] 
+[08:48:44] main:
+[08:48:44]      [echo] copy package to deplay dir
+[08:48:44]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[08:48:44] [INFO] Executed tasks
+[08:48:44] [INFO] 
+[08:48:44] [INFO] ---------------------< cn.com.tmesis:plantu.cust >----------------------
+[08:48:44] [INFO] Building plantu.cust 3.0.1-SNAPSHOT                                [3/9]
+[08:48:44] [INFO] --------------------------------[ jar ]---------------------------------
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.cust ---
+[08:48:44] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:44] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.cust\src\main\resources
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.cust ---
+[08:48:44] [INFO] Nothing to compile - all classes are up to date
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.cust ---
+[08:48:44] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:44] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.cust\src\test\resources
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.cust ---
+[08:48:44] [INFO] Not compiling test sources
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.cust ---
+[08:48:44] [INFO] Tests are skipped.
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.cust ---
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.cust ---
+[08:48:44] [INFO] Executing tasks
+[08:48:44] 
+[08:48:44] main:
+[08:48:44]      [echo] copy package to deplay dir
+[08:48:44]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[08:48:44] [INFO] Executed tasks
+[08:48:44] [INFO] 
+[08:48:44] [INFO] ---------------------< cn.com.tmesis:plantu.invm >----------------------
+[08:48:44] [INFO] Building plantu.invm 3.0.1-SNAPSHOT                                [4/9]
+[08:48:44] [INFO] --------------------------------[ jar ]---------------------------------
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.invm ---
+[08:48:44] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:44] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.invm\src\main\resources
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.invm ---
+[08:48:44] [INFO] Nothing to compile - all classes are up to date
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.invm ---
+[08:48:44] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:44] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.invm\src\test\resources
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.invm ---
+[08:48:44] [INFO] Not compiling test sources
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.invm ---
+[08:48:44] [INFO] Tests are skipped.
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.invm ---
+[08:48:44] [INFO] 
+[08:48:44] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.invm ---
+[08:48:45] [INFO] Executing tasks
+[08:48:45] 
+[08:48:45] main:
+[08:48:45]      [echo] copy package to deplay dir
+[08:48:45]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[08:48:45] [INFO] Executed tasks
+[08:48:45] [INFO] 
+[08:48:45] [INFO] ----------------------< cn.com.tmesis:cust.wafm >-----------------------
+[08:48:45] [INFO] Building cust.wafm 0.0.1-SNAPSHOT                                  [5/9]
+[08:48:45] [INFO] --------------------------------[ jar ]---------------------------------
+[08:48:45] [INFO] 
+[08:48:45] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ cust.wafm ---
+[08:48:45] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:45] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\cust.wafm\src\main\resources
+[08:48:45] [INFO] 
+[08:48:45] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ cust.wafm ---
+[08:48:46] [INFO] Nothing to compile - all classes are up to date
+[08:48:46] [INFO] 
+[08:48:46] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ cust.wafm ---
+[08:48:46] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:46] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\cust.wafm\src\test\resources
+[08:48:46] [INFO] 
+[08:48:46] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ cust.wafm ---
+[08:48:46] [INFO] Not compiling test sources
+[08:48:46] [INFO] 
+[08:48:46] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ cust.wafm ---
+[08:48:46] [INFO] Tests are skipped.
+[08:48:46] [INFO] 
+[08:48:46] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ cust.wafm ---
+[08:48:47] [INFO] 
+[08:48:47] [INFO] --- maven-antrun-plugin:1.8:run (default) @ cust.wafm ---
+[08:48:47] [INFO] Executing tasks
+[08:48:47] 
+[08:48:47] main:
+[08:48:47]      [echo] copy package to deploy dir
+[08:48:47]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[08:48:47] [INFO] Executed tasks
+[08:48:47] [INFO] 
+[08:48:47] [INFO] ---------------------< cn.com.tmesis:plantu.eism >----------------------
+[08:48:47] [INFO] Building plantu.eism 3.0.1-SNAPSHOT                                [6/9]
+[08:48:47] [INFO] --------------------------------[ jar ]---------------------------------
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.eism ---
+[08:48:48] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:48] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.eism\src\main\resources
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.eism ---
+[08:48:48] [INFO] Nothing to compile - all classes are up to date
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.eism ---
+[08:48:48] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:48] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.eism\src\test\resources
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.eism ---
+[08:48:48] [INFO] Not compiling test sources
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.eism ---
+[08:48:48] [INFO] Tests are skipped.
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.eism ---
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.eism ---
+[08:48:48] [INFO] Executing tasks
+[08:48:48] 
+[08:48:48] main:
+[08:48:48]      [echo] copy package to deploy dir
+[08:48:48]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[08:48:48] [INFO] Executed tasks
+[08:48:48] [INFO] 
+[08:48:48] [INFO] ---------------------< cn.com.tmesis:plantu.tcsm >----------------------
+[08:48:48] [INFO] Building plantu.tcsm 3.0.1-SNAPSHOT                                [7/9]
+[08:48:48] [INFO] --------------------------------[ jar ]---------------------------------
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.tcsm ---
+[08:48:48] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:48] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.tcsm\src\main\resources
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.tcsm ---
+[08:48:48] [INFO] Nothing to compile - all classes are up to date
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.tcsm ---
+[08:48:48] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:48] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.tcsm\src\test\resources
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.tcsm ---
+[08:48:48] [INFO] Not compiling test sources
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.tcsm ---
+[08:48:48] [INFO] Tests are skipped.
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.tcsm ---
+[08:48:48] [INFO] 
+[08:48:48] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.tcsm ---
+[08:48:48] [INFO] Executing tasks
+[08:48:48] 
+[08:48:48] main:
+[08:48:48]      [echo] copy package to deploy dir
+[08:48:48]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[08:48:48] [INFO] Executed tasks
+[08:48:48] [INFO] 
+[08:48:48] [INFO] ------------------< cn.com.tmesis:plantu.webservice >-------------------
+[08:48:48] [INFO] Building plantu.webservice 3.0.1-SNAPSHOT                          [8/9]
+[08:48:48] [INFO] --------------------------------[ jar ]---------------------------------
+[08:48:49] [INFO] 
+[08:48:49] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.webservice ---
+[08:48:49] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:49] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.webservice\src\main\resources
+[08:48:49] [INFO] 
+[08:48:49] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.webservice ---
+[08:48:49] [INFO] Nothing to compile - all classes are up to date
+[08:48:49] [INFO] 
+[08:48:49] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.webservice ---
+[08:48:49] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:49] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.webservice\src\test\resources
+[08:48:49] [INFO] 
+[08:48:49] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.webservice ---
+[08:48:49] [INFO] Not compiling test sources
+[08:48:49] [INFO] 
+[08:48:49] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.webservice ---
+[08:48:49] [INFO] Tests are skipped.
+[08:48:49] [INFO] 
+[08:48:49] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.webservice ---
+[08:48:49] [INFO] 
+[08:48:49] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.webservice ---
+[08:48:50] [INFO] Executing tasks
+[08:48:50] 
+[08:48:50] main:
+[08:48:50]      [echo] copy package to deplay dir
+[08:48:50]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\lib
+[08:48:50] [INFO] Executed tasks
+[08:48:50] [INFO] 
+[08:48:50] [INFO] -----------------------< cn.com.cust:cust.rspc >------------------------
+[08:48:50] [INFO] Building cust.rspc 3.0.0-SNAPSHOT                                  [9/9]
+[08:48:50] [INFO] --------------------------------[ jar ]---------------------------------
+[08:48:50] [INFO] 
+[08:48:50] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ cust.rspc ---
+[08:48:50] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:50] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\cust.rspc\src\main\resources
+[08:48:50] [INFO] 
+[08:48:50] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ cust.rspc ---
+[08:48:50] [INFO] Changes detected - recompiling the module!
+[08:48:51] [INFO] Compiling 103 source files to D:\work-space\wwdz\code\mesprd\server\cust.rspc\target\classes
+[08:48:55] [INFO] /D:/work-space/wwdz/code/mesprd/server/cust.rspc/src/main/java/cust/rspc/RspcAlgorithms.java: 某些输入文件使用了未经检查或不安全的操作。
+[08:48:55] [INFO] /D:/work-space/wwdz/code/mesprd/server/cust.rspc/src/main/java/cust/rspc/RspcAlgorithms.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[08:48:55] [INFO] 
+[08:48:55] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ cust.rspc ---
+[08:48:55] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[08:48:55] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\cust.rspc\src\test\resources
+[08:48:55] [INFO] 
+[08:48:55] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ cust.rspc ---
+[08:48:55] [INFO] Not compiling test sources
+[08:48:55] [INFO] 
+[08:48:55] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ cust.rspc ---
+[08:48:55] [INFO] Tests are skipped.
+[08:48:55] [INFO] 
+[08:48:55] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ cust.rspc ---
+[08:48:56] [INFO] Building jar: D:\work-space\wwdz\code\mesprd\server\cust.rspc\target\cust.rspc-3.0.0-SNAPSHOT.jar
+[08:48:56] [INFO] 
+[08:48:56] [INFO] --- maven-antrun-plugin:1.8:run (default) @ cust.rspc ---
+[08:48:56] [INFO] Executing tasks
+[08:48:56] 
+[08:48:56] main:
+[08:48:56]      [echo] copy package to deploy dir
+[08:48:56]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[08:48:56] [INFO] Executed tasks
+[08:48:56] [INFO] ------------------------------------------------------------------------
+[08:48:56] [INFO] Reactor Summary:
+[08:48:56] [INFO] 
+[08:48:56] [INFO] plantu.parent 3.0.1-SNAPSHOT ....................... SUCCESS [  0.002 s]
+[08:48:56] [INFO] plantu.custdb 3.0.1-SNAPSHOT ....................... SUCCESS [  1.428 s]
+[08:48:56] [INFO] plantu.cust 3.0.1-SNAPSHOT ......................... SUCCESS [  0.174 s]
+[08:48:56] [INFO] plantu.invm 3.0.1-SNAPSHOT ......................... SUCCESS [  0.156 s]
+[08:48:56] [INFO] cust.wafm 0.0.1-SNAPSHOT ........................... SUCCESS [  2.926 s]
+[08:48:56] [INFO] plantu.eism 3.0.1-SNAPSHOT ......................... SUCCESS [  0.731 s]
+[08:48:56] [INFO] plantu.tcsm 3.0.1-SNAPSHOT ......................... SUCCESS [  0.302 s]
+[08:48:56] [INFO] plantu.webservice 3.0.1-SNAPSHOT ................... SUCCESS [  1.581 s]
+[08:48:56] [INFO] cust.rspc 3.0.0-SNAPSHOT ........................... SUCCESS [  5.632 s]
+[08:48:56] [INFO] ------------------------------------------------------------------------
+[08:48:56] [INFO] BUILD SUCCESS
+[08:48:56] [INFO] ------------------------------------------------------------------------
+[08:48:56] [INFO] Total time:  13.691 s
+[08:48:56] [INFO] Finished at: 2026-12-22T08:48:56+08:00
+[08:48:56] [INFO] ------------------------------------------------------------------------
+[08:48:56] 后端打包完成
+[10:13:37] 后端打包开始
+[10:13:37] 后端打包使用 JAVA_HOME=D:/os-env/jdk-10.0.2
+[10:13:37] > D:/os-env/apache-maven-3.6.3\bin\mvn.cmd -f "D:/work-space/wwdz/code/mesprd/server/plantu.parent/pom.xml" -DskipTests package
+[10:13:38] [INFO] Scanning for projects...
+[10:13:39] [WARNING] 
+[10:13:39] [WARNING] Some problems were encountered while building the effective model for cn.com.tmesis:cust.wafm:jar:0.0.1-SNAPSHOT
+[10:13:39] [WARNING] 'dependencies.dependency.(groupId:artifactId:type:classifier)' must be unique: org.apache.axis2:axis2-kernel:jar -> duplicate declaration of version 1.7.9 @ line 243, column 21
+[10:13:39] [WARNING] 
+[10:13:39] [WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[10:13:39] [WARNING] 
+[10:13:39] [WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[10:13:39] [WARNING] 
+[10:13:39] [INFO] ------------------------------------------------------------------------
+[10:13:39] [INFO] Reactor Build Order:
+[10:13:39] [INFO] 
+[10:13:39] [INFO] plantu.parent                                                      [pom]
+[10:13:39] [INFO] plantu.custdb                                                      [jar]
+[10:13:39] [INFO] plantu.cust                                                        [jar]
+[10:13:39] [INFO] plantu.invm                                                        [jar]
+[10:13:39] [INFO] cust.wafm                                                          [jar]
+[10:13:39] [INFO] plantu.eism                                                        [jar]
+[10:13:39] [INFO] plantu.tcsm                                                        [jar]
+[10:13:39] [INFO] plantu.webservice                                                  [jar]
+[10:13:39] [INFO] cust.rspc                                                          [jar]
+[10:13:39] [INFO] 
+[10:13:39] [INFO] --------------------< cn.com.tmesis:plantu.parent >---------------------
+[10:13:39] [INFO] Building plantu.parent 3.0.1-SNAPSHOT                              [1/9]
+[10:13:39] [INFO] --------------------------------[ pom ]---------------------------------
+[10:13:39] [INFO] 
+[10:13:39] [INFO] --------------------< cn.com.tmesis:plantu.custdb >---------------------
+[10:13:39] [INFO] Building plantu.custdb 3.0.1-SNAPSHOT                              [2/9]
+[10:13:39] [INFO] --------------------------------[ jar ]---------------------------------
+[10:13:39] [INFO] 
+[10:13:39] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.custdb ---
+[10:13:39] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:39] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.custdb\src\main\resources
+[10:13:39] [INFO] 
+[10:13:39] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.custdb ---
+[10:13:39] [INFO] Nothing to compile - all classes are up to date
+[10:13:39] [INFO] 
+[10:13:39] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.custdb ---
+[10:13:39] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:39] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.custdb\src\test\resources
+[10:13:39] [INFO] 
+[10:13:39] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.custdb ---
+[10:13:39] [INFO] Not compiling test sources
+[10:13:39] [INFO] 
+[10:13:39] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.custdb ---
+[10:13:39] [INFO] Tests are skipped.
+[10:13:39] [INFO] 
+[10:13:39] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.custdb ---
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.custdb ---
+[10:13:40] [INFO] Executing tasks
+[10:13:40] 
+[10:13:40] main:
+[10:13:40]      [echo] copy package to deplay dir
+[10:13:40]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[10:13:40] [INFO] Executed tasks
+[10:13:40] [INFO] 
+[10:13:40] [INFO] ---------------------< cn.com.tmesis:plantu.cust >----------------------
+[10:13:40] [INFO] Building plantu.cust 3.0.1-SNAPSHOT                                [3/9]
+[10:13:40] [INFO] --------------------------------[ jar ]---------------------------------
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.cust ---
+[10:13:40] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:40] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.cust\src\main\resources
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.cust ---
+[10:13:40] [INFO] Nothing to compile - all classes are up to date
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.cust ---
+[10:13:40] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:40] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.cust\src\test\resources
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.cust ---
+[10:13:40] [INFO] Not compiling test sources
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.cust ---
+[10:13:40] [INFO] Tests are skipped.
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.cust ---
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.cust ---
+[10:13:40] [INFO] Executing tasks
+[10:13:40] 
+[10:13:40] main:
+[10:13:40]      [echo] copy package to deplay dir
+[10:13:40]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[10:13:40] [INFO] Executed tasks
+[10:13:40] [INFO] 
+[10:13:40] [INFO] ---------------------< cn.com.tmesis:plantu.invm >----------------------
+[10:13:40] [INFO] Building plantu.invm 3.0.1-SNAPSHOT                                [4/9]
+[10:13:40] [INFO] --------------------------------[ jar ]---------------------------------
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.invm ---
+[10:13:40] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:40] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.invm\src\main\resources
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.invm ---
+[10:13:40] [INFO] Nothing to compile - all classes are up to date
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.invm ---
+[10:13:40] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:40] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.invm\src\test\resources
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.invm ---
+[10:13:40] [INFO] Not compiling test sources
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.invm ---
+[10:13:40] [INFO] Tests are skipped.
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.invm ---
+[10:13:40] [INFO] 
+[10:13:40] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.invm ---
+[10:13:40] [INFO] Executing tasks
+[10:13:40] 
+[10:13:40] main:
+[10:13:40]      [echo] copy package to deplay dir
+[10:13:40]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[10:13:40] [INFO] Executed tasks
+[10:13:40] [INFO] 
+[10:13:40] [INFO] ----------------------< cn.com.tmesis:cust.wafm >-----------------------
+[10:13:40] [INFO] Building cust.wafm 0.0.1-SNAPSHOT                                  [5/9]
+[10:13:40] [INFO] --------------------------------[ jar ]---------------------------------
+[10:13:41] [INFO] 
+[10:13:41] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ cust.wafm ---
+[10:13:41] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:41] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\cust.wafm\src\main\resources
+[10:13:41] [INFO] 
+[10:13:41] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ cust.wafm ---
+[10:13:42] [INFO] Nothing to compile - all classes are up to date
+[10:13:42] [INFO] 
+[10:13:42] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ cust.wafm ---
+[10:13:42] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:42] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\cust.wafm\src\test\resources
+[10:13:42] [INFO] 
+[10:13:42] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ cust.wafm ---
+[10:13:42] [INFO] Not compiling test sources
+[10:13:42] [INFO] 
+[10:13:42] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ cust.wafm ---
+[10:13:42] [INFO] Tests are skipped.
+[10:13:42] [INFO] 
+[10:13:42] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ cust.wafm ---
+[10:13:43] [INFO] 
+[10:13:43] [INFO] --- maven-antrun-plugin:1.8:run (default) @ cust.wafm ---
+[10:13:43] [INFO] Executing tasks
+[10:13:43] 
+[10:13:43] main:
+[10:13:43]      [echo] copy package to deploy dir
+[10:13:43]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[10:13:43] [INFO] Executed tasks
+[10:13:43] [INFO] 
+[10:13:43] [INFO] ---------------------< cn.com.tmesis:plantu.eism >----------------------
+[10:13:43] [INFO] Building plantu.eism 3.0.1-SNAPSHOT                                [6/9]
+[10:13:43] [INFO] --------------------------------[ jar ]---------------------------------
+[10:13:43] [INFO] 
+[10:13:43] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.eism ---
+[10:13:43] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:43] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.eism\src\main\resources
+[10:13:43] [INFO] 
+[10:13:43] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.eism ---
+[10:13:43] [INFO] Nothing to compile - all classes are up to date
+[10:13:43] [INFO] 
+[10:13:43] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.eism ---
+[10:13:43] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:43] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.eism\src\test\resources
+[10:13:43] [INFO] 
+[10:13:43] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.eism ---
+[10:13:43] [INFO] Not compiling test sources
+[10:13:43] [INFO] 
+[10:13:43] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.eism ---
+[10:13:43] [INFO] Tests are skipped.
+[10:13:43] [INFO] 
+[10:13:43] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.eism ---
+[10:13:43] [INFO] 
+[10:13:43] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.eism ---
+[10:13:44] [INFO] Executing tasks
+[10:13:44] 
+[10:13:44] main:
+[10:13:44]      [echo] copy package to deploy dir
+[10:13:44]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[10:13:44] [INFO] Executed tasks
+[10:13:44] [INFO] 
+[10:13:44] [INFO] ---------------------< cn.com.tmesis:plantu.tcsm >----------------------
+[10:13:44] [INFO] Building plantu.tcsm 3.0.1-SNAPSHOT                                [7/9]
+[10:13:44] [INFO] --------------------------------[ jar ]---------------------------------
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.tcsm ---
+[10:13:44] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:44] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.tcsm\src\main\resources
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.tcsm ---
+[10:13:44] [INFO] Nothing to compile - all classes are up to date
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.tcsm ---
+[10:13:44] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:44] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.tcsm\src\test\resources
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.tcsm ---
+[10:13:44] [INFO] Not compiling test sources
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.tcsm ---
+[10:13:44] [INFO] Tests are skipped.
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.tcsm ---
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.tcsm ---
+[10:13:44] [INFO] Executing tasks
+[10:13:44] 
+[10:13:44] main:
+[10:13:44]      [echo] copy package to deploy dir
+[10:13:44]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[10:13:44] [INFO] Executed tasks
+[10:13:44] [INFO] 
+[10:13:44] [INFO] ------------------< cn.com.tmesis:plantu.webservice >-------------------
+[10:13:44] [INFO] Building plantu.webservice 3.0.1-SNAPSHOT                          [8/9]
+[10:13:44] [INFO] --------------------------------[ jar ]---------------------------------
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ plantu.webservice ---
+[10:13:44] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:44] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.webservice\src\main\resources
+[10:13:44] [INFO] 
+[10:13:44] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ plantu.webservice ---
+[10:13:45] [INFO] Nothing to compile - all classes are up to date
+[10:13:45] [INFO] 
+[10:13:45] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ plantu.webservice ---
+[10:13:45] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:45] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\plantu.webservice\src\test\resources
+[10:13:45] [INFO] 
+[10:13:45] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ plantu.webservice ---
+[10:13:45] [INFO] Not compiling test sources
+[10:13:45] [INFO] 
+[10:13:45] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ plantu.webservice ---
+[10:13:45] [INFO] Tests are skipped.
+[10:13:45] [INFO] 
+[10:13:45] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ plantu.webservice ---
+[10:13:45] [INFO] 
+[10:13:45] [INFO] --- maven-antrun-plugin:1.8:run (default) @ plantu.webservice ---
+[10:13:46] [INFO] Executing tasks
+[10:13:46] 
+[10:13:46] main:
+[10:13:46]      [echo] copy package to deplay dir
+[10:13:46]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\lib
+[10:13:46] [INFO] Executed tasks
+[10:13:46] [INFO] 
+[10:13:46] [INFO] -----------------------< cn.com.cust:cust.rspc >------------------------
+[10:13:46] [INFO] Building cust.rspc 3.0.0-SNAPSHOT                                  [9/9]
+[10:13:46] [INFO] --------------------------------[ jar ]---------------------------------
+[10:13:46] [INFO] 
+[10:13:46] [INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ cust.rspc ---
+[10:13:46] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:46] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\cust.rspc\src\main\resources
+[10:13:46] [INFO] 
+[10:13:46] [INFO] --- maven-compiler-plugin:3.8.0:compile (default-compile) @ cust.rspc ---
+[10:13:46] [INFO] Changes detected - recompiling the module!
+[10:13:46] [INFO] Compiling 103 source files to D:\work-space\wwdz\code\mesprd\server\cust.rspc\target\classes
+[10:13:52] [INFO] /D:/work-space/wwdz/code/mesprd/server/cust.rspc/src/main/java/cust/rspc/RspcAlgorithms.java: 某些输入文件使用了未经检查或不安全的操作。
+[10:13:52] [INFO] /D:/work-space/wwdz/code/mesprd/server/cust.rspc/src/main/java/cust/rspc/RspcAlgorithms.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[10:13:52] [INFO] 
+[10:13:52] [INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ cust.rspc ---
+[10:13:52] [INFO] Using 'UTF-8' encoding to copy filtered resources.
+[10:13:52] [INFO] skip non existing resourceDirectory D:\work-space\wwdz\code\mesprd\server\cust.rspc\src\test\resources
+[10:13:52] [INFO] 
+[10:13:52] [INFO] --- maven-compiler-plugin:3.8.0:testCompile (default-testCompile) @ cust.rspc ---
+[10:13:52] [INFO] Not compiling test sources
+[10:13:52] [INFO] 
+[10:13:52] [INFO] --- maven-surefire-plugin:3.0.0-M3:test (default-test) @ cust.rspc ---
+[10:13:52] [INFO] Tests are skipped.
+[10:13:52] [INFO] 
+[10:13:52] [INFO] --- maven-jar-plugin:3.1.1:jar (default-jar) @ cust.rspc ---
+[10:13:52] [INFO] Building jar: D:\work-space\wwdz\code\mesprd\server\cust.rspc\target\cust.rspc-3.0.0-SNAPSHOT.jar
+[10:13:52] [INFO] 
+[10:13:52] [INFO] --- maven-antrun-plugin:1.8:run (default) @ cust.rspc ---
+[10:13:52] [INFO] Executing tasks
+[10:13:52] 
+[10:13:52] main:
+[10:13:52]      [echo] copy package to deploy dir
+[10:13:52]      [copy] Copying 1 file to D:\work-space\wwdz\code\mesprd\server\build\ulib
+[10:13:52] [INFO] Executed tasks
+[10:13:52] [INFO] ------------------------------------------------------------------------
+[10:13:52] [INFO] Reactor Summary:
+[10:13:52] [INFO] 
+[10:13:52] [INFO] plantu.parent 3.0.1-SNAPSHOT ....................... SUCCESS [  0.002 s]
+[10:13:52] [INFO] plantu.custdb 3.0.1-SNAPSHOT ....................... SUCCESS [  1.472 s]
+[10:13:52] [INFO] plantu.cust 3.0.1-SNAPSHOT ......................... SUCCESS [  0.168 s]
+[10:13:52] [INFO] plantu.invm 3.0.1-SNAPSHOT ......................... SUCCESS [  0.160 s]
+[10:13:52] [INFO] cust.wafm 0.0.1-SNAPSHOT ........................... SUCCESS [  2.594 s]
+[10:13:52] [INFO] plantu.eism 3.0.1-SNAPSHOT ......................... SUCCESS [  0.774 s]
+[10:13:52] [INFO] plantu.tcsm 3.0.1-SNAPSHOT ......................... SUCCESS [  0.454 s]
+[10:13:52] [INFO] plantu.webservice 3.0.1-SNAPSHOT ................... SUCCESS [  1.492 s]
+[10:13:52] [INFO] cust.rspc 3.0.0-SNAPSHOT ........................... SUCCESS [  6.120 s]
+[10:13:52] [INFO] ------------------------------------------------------------------------
+[10:13:52] [INFO] BUILD SUCCESS
+[10:13:52] [INFO] ------------------------------------------------------------------------
+[10:13:52] [INFO] Total time:  13.946 s
+[10:13:52] [INFO] Finished at: 2026-12-22T10:13:52+08:00
+[10:13:52] [INFO] ------------------------------------------------------------------------
+[10:13:52] 后端打包完成

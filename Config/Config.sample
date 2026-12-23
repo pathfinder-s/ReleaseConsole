@@ -1,0 +1,57 @@
+# PlantUMES 发版配置。将本文件复制为 Config/<环境>/release.config。
+# 同一目录放入 database.config，可用本机的 release.local.config 覆盖远程配置。
+# 文件路径建议使用 /。codeUpdateTool 支持 svn、git 或留空。
+# 产物、日志、备份和临时目录位于程序旁，按当前环境自动分开。
+{
+  "workDir": "D:/work-space/wwdz/code/PlantUMES",
+  "codeUpdateTool": "svn",
+  "versionUpdate": {
+    "searchFile": "D:/work-space/wwdz/code/PlantUMES/client/MESClient/PlantUMesClient/frmLogin.cs",
+    "versionRegex": "PLU_V\\d+\\.\\d+\\.\\d+",
+    "replacementPrefix": "PLU_V"
+  },
+  "build": {
+    "env": {
+      "msbuild": "D:/apps/vs2017/IDE/MSBuild/15.0/Bin",
+      "jdk": "D:/os-env/jdk-10.0.2",
+      "mvn": "D:/apache-maven-3.8.8"
+    },
+    "frontend": {
+      "solutionPath": "D:/work-space/wwdz/code/PlantUMES/client/MESClient/PlantUMesClientV2.0.sln",
+      "buildOutputDir": "D:/work-space/wwdz/code/PlantUMES/client/MESClient/PlantUMesClient/bin/Debug",
+      "ignoreModules": [
+        "PlantU.RSPC.Chart",
+        "PlantU.RSPC.UDC",
+        "PlantUMesInstallation",
+        "PlantUMesUpgradeMsg"
+      ]
+    },
+    "backend": {
+      "pomPath": "D:/work-space/wwdz/code/PlantUMES/server/plantu.parent/pom.xml",
+      "buildOutputDir": "D:/work-space/wwdz/code/PlantUMES/server/build/ulib"
+    }
+  },
+  "remote": {
+    "updateFileName": "PlantUMesClient.ZIP",
+    "stopWaitSeconds": 20,
+    "startWaitSeconds": 60,
+    "connectTimeoutSeconds": 30,
+    "operationTimeoutSeconds": 300,
+    "servers": [
+      {
+        "name": "mes-1",
+        "serviceName": "plantu-mes",
+        "ssh": {
+          "host": "",
+          "port": 22,
+          "username": "",
+          "password": "",
+          "secondPwdCheck": false
+        },
+        "server": {
+          "buildPath": "/data/MesServerPRD"
+        }
+      }
+    ]
+  }
+}

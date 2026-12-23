@@ -1,0 +1,37 @@
+/* 仅复用总览的时间列、引导线和图标，不为每台主机增加独立面板。 */
+.release-preview .flow-line { --ok:var(--net); --pause:var(--io) }
+[data-theme=light] .release-preview .flow-line { --ok:#148347; --pause:#945700 }
+.flow-line .flow-item,.flow-result { display:flex; align-items:baseline; min-width:0 }
+.flow-line .flow-item { gap:8px; white-space:normal }
+.flow-line .flow-item>.ic { align-self:flex-start; margin-top:calc((var(--lh) - 14px)/2); stroke-width:2.2; color:var(--ok) }
+.flow-line .flow-name { flex:0 0 101px; white-space:nowrap }
+.flow-line .flow-result { flex:1; gap:16px; flex-wrap:wrap; row-gap:0; white-space:pre-wrap; overflow-wrap:anywhere }
+.flow-line.info .flow-item>.ic,.flow-line.info .flow-name { color:var(--secondary) }
+.flow-line.live .flow-item,.flow-line.live .flow-item>.ic { color:var(--accent) }
+.flow-line.live .flow-name { font-weight:600 }
+.flow-line.bad .flow-item,.flow-line.bad .flow-item>.ic,.flow-line.bad .duration { color:var(--danger) }
+.flow-line.hold .flow-item,.flow-line.hold .flow-item>.ic,.flow-line.hold .duration { color:var(--pause) }
+.flow-stages { display:inline-flex; column-gap:12px; align-items:center; color:var(--secondary); font:12px/var(--lh) var(--sans) }
+.flow-stages span { display:inline-flex; align-items:center; gap:3px }
+.flow-stages .ok .ic { color:var(--ok) }
+.flow-stages .live { color:var(--accent); font-weight:600 }
+.flow-stages .bad { color:var(--danger) }
+.flow-stages .skip { color:var(--secondary) }
+.release-preview .phase-line { margin-top:9px }
+.release-preview .flow-line.phase-line .duration { white-space:normal }
+.release-preview #checks-demo select { min-width:110px }
+.release-preview #checks-demo #variant-name { min-width:76px }
+@media(max-width:900px){
+ .release-preview .bottom { height:74px; padding-bottom:39px }
+ .release-preview #checks-demo { bottom:4px }
+ .flow-line .flow-name { flex-basis:94px }
+ .flow-stages { column-gap:7px }
+}
+@media(max-width:580px){
+ .flow-line .flow-item { display:grid; grid-template-columns:14px 1fr; gap:0 6px }
+ .flow-line .flow-result { grid-column:2 }
+ .flow-line .flow-stages { flex-basis:100% }
+ .release-preview #checks-demo select { min-width:0; max-width:108px }
+ .release-preview #checks-demo #variant-name { min-width:66px }
+ .release-preview .bottom { height:auto; padding:4px 0 46px }
+}
